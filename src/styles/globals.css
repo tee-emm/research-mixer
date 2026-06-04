@@ -1,7 +1,7 @@
 /* ============================================================
    Research Mixer — design system
    Aesthetic: joinlearners.com — cream canvas, lime accent,
-   bold Syne headings, flat editorial card palette + glass.
+   bold Outfit headings, flat editorial card palette + glass.
    ============================================================ */
 
 :root {
@@ -34,7 +34,7 @@
   --learners-lavender: #d4c8f0;
 
   /* ── Typography ── */
-  --font-display: "Syne", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Outfit", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-body:    "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
   /* ── Shape & depth ── */
@@ -88,7 +88,7 @@ body {
 h1, h2, h3 {
   margin: 0;
   font-family: var(--font-display);
-  font-weight: 800;        /* Syne ExtraBold — Learners heavy editorial style */
+  font-weight: 900;        /* Outfit Black — matches Learners wide bold headings */
   letter-spacing: -0.02em;
 }
 
@@ -159,7 +159,7 @@ p {
   box-shadow: var(--shadow-sm) !important;
 }
 
-/* Glass button text: dark ink, Syne bold, no text-shadow (Learners editorial) */
+/* Glass button text: dark ink, Outfit bold, no text-shadow (Learners editorial) */
 .glass-button-text {
   color: var(--ink) !important;
   font-weight: 700 !important;
@@ -245,7 +245,7 @@ p {
 
 .masthead__wordmark {
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 900;
   font-size: clamp(32px, 6vw, 54px);
   letter-spacing: -0.03em;
   color: var(--ink);
@@ -454,7 +454,7 @@ p {
 }
 .vibe-dial__name {
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 900;
   font-size: 20px;
   color: var(--ink);
 }
@@ -540,7 +540,7 @@ p {
 
 /* ---------- Buttons ---------- */
 .btn {
-  font-family: var(--font-display);    /* Syne for buttons — Learners bold */
+  font-family: var(--font-display);    /* Outfit for buttons — Learners bold */
   font-weight: 700;
   font-size: 15px;
   border: none;
@@ -724,9 +724,9 @@ p {
 
 .conversation-card__title {
   font-size: clamp(22px, 3.4vw, 28px);
-  font-weight: 800;
-  line-height: 1.1;
-  letter-spacing: -0.025em;
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
   margin-bottom: 4px;
 }
 
