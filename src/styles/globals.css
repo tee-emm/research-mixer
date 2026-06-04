@@ -72,10 +72,12 @@
 
 html {
   -webkit-text-size-adjust: 100%;
+  overflow-x: hidden; /* prevent sticker bleed on narrow viewports */
 }
 
 body {
   margin: 0;
+  overflow-x: hidden;
   font-family: var(--font-body);
   color: var(--ink);
   /* Learners: flat warm cream. No gradients — the glass does the visual work. */
@@ -881,7 +883,7 @@ p {
   display: inline-block;
   font-size: 13px;
   font-weight: 600;
-  color: var(--accent-strong);
+  color: var(--ink);
   background: var(--accent-soft);
   padding: 5px 14px;
   border-radius: 999px;
@@ -990,7 +992,7 @@ p {
 }
 .saved__remove:hover {
   background: var(--accent-soft);
-  color: var(--accent-strong);
+  color: var(--ink);
 }
 
 /* ---------- Build notes ---------- */
@@ -1045,7 +1047,7 @@ p {
 .build-notes__col h3 {
   font-size: 17px;
   margin-bottom: 8px;
-  color: var(--accent-strong);
+  color: var(--ink);
 }
 .build-notes__col p,
 .build-notes__col li {
@@ -1068,7 +1070,7 @@ p {
   background: var(--surface-sunken);
   padding: 1px 6px;
   border-radius: 6px;
-  color: var(--accent-strong);
+  color: var(--ink);
 }
 .build-notes__foot {
   margin-top: 12px;
@@ -1083,6 +1085,300 @@ p {
   color: var(--ink-faint);
   font-size: 13px;
   font-weight: 500;
+}
+
+/* ============================================================
+   Learners stickers
+   ============================================================ */
+
+/* Lime top bar — Learners nav stripe signature */
+.app::before {
+  content: "";
+  display: block;
+  height: 6px;
+  background: var(--accent);
+  width: 100%;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+/* Masthead sticker container — absolute so stickers bleed outside the tablet */
+.masthead {
+  position: relative;
+  overflow: visible; /* let stickers poke outside on desktop */
+}
+@media (max-width: 600px) {
+  .masthead { overflow: hidden; } /* contain stickers on narrow viewports */
+}
+.masthead-stickers {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2; /* above glass tablet */
+}
+
+/* Each sticker face — positioned by nth-child */
+.sticker-face {
+  position: absolute;
+  animation: sticker-float var(--sticker-speed, 5s) ease-in-out infinite;
+  filter: drop-shadow(0 4px 8px rgba(13, 12, 11, 0.22));
+  transition: transform 0.3s var(--ease);
+}
+/* 1 = lime smiley top-left */
+.sticker-face:nth-child(1) { top: -28px; left: clamp(12px, 5%, 60px); }
+/* 2 = pink wink top-right */
+.sticker-face:nth-child(2) { top: -24px; right: clamp(12px, 4%, 50px); }
+/* 3 = cyan smiley bottom-right */
+.sticker-face:nth-child(3) { bottom: -14px; right: clamp(80px, 18%, 180px); }
+/* 4 = star bottom-left */
+.sticker-face:nth-child(4) { bottom: -10px; left: clamp(60px, 14%, 140px); }
+
+/* Hide stickers on very small screens where they'd overlap content */
+@media (max-width: 420px) {
+  .sticker-face { display: none; }
+}
+
+/* ============================================================
+   Micro-interactions
+   ============================================================ */
+
+/* ── Chip: pop on selection ── */
+.chip--selected {
+  animation: chip-pop 0.32s var(--ease) both;
+}
+
+/* ── Chip: subtle content highlight on hover ── */
+.chip:hover .chip__btn {
+  background: color-mix(in srgb, var(--vibe-accent) 8%, transparent);
+  border-radius: 12px;
+}
+
+/* ── Chip label: shifts up on hover ── */
+.chip:hover .chip__emoji {
+  transform: scale(1.18) rotate(-6deg);
+  transition: transform 0.2s var(--ease);
+}
+.chip__emoji {
+  transition: transform 0.2s var(--ease);
+}
+
+/* ── Card lines: hover highlight ── */
+.card-line {
+  border-radius: 10px;
+  padding: 4px 8px;
+  margin: -4px -8px;
+  transition: background 0.15s var(--ease);
+}
+.card-line:hover {
+  background: color-mix(in srgb, var(--vibe-accent) 8%, transparent);
+}
+
+/* ── Badge: gentle float ── */
+.badge {
+  animation: badge-float 4.5s ease-in-out infinite;
+}
+
+/* ── Mix button: glow pulse on hover ── */
+.mix-action:has(.glass-button:hover) .mix-action,
+.mix-glass-host:hover {
+  filter: drop-shadow(0 0 14px color-mix(in srgb, var(--accent) 55%, transparent));
+}
+
+/* ── Glass button: press scale ── */
+.glass-button:active {
+  transform: scale(0.97) !important;
+  transition: transform 0.1s !important;
+}
+
+/* ── Saved item: zoom-in emoji on hover ── */
+.saved__item:hover .saved__emoji {
+  transform: scale(1.25) rotate(-5deg);
+  transition: transform 0.2s var(--ease);
+  display: inline-block;
+}
+.saved__emoji {
+  display: inline-block;
+  transition: transform 0.2s var(--ease);
+}
+
+/* ── Vibe tick: scale on active ── */
+.vibe-dial__tick.is-active {
+  transform: scale(1.04);
+}
+
+/* ── Section heading: underline slide on hover ── */
+.option-group__title,
+.section-title {
+  display: inline-block;
+  position: relative;
+}
+
+/* ── Step pill: pop on mount ── */
+.step-pill {
+  animation: step-pop 0.4s var(--ease) both;
+}
+
+/* ── Focus ring: lime ── */
+:focus-visible {
+  outline: 2.5px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* ── Glass button focus ── */
+.glass-button:focus-visible,
+.glass-btn-host:focus-visible,
+.glass-btn-host:focus-within .glass-button {
+  outline: 2.5px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: inherit;
+}
+
+/* ── Toast: slide up ── */
+.toast {
+  animation: toast-slide 0.3s var(--ease) both;
+}
+
+/* ── Result card: deal-in improved ── */
+.conversation-card {
+  animation: deal-in-spring 0.55s var(--ease) both;
+}
+.result--mixing .conversation-card {
+  animation: shuffle-out 0.45s var(--ease) both;
+}
+
+/* ── Build notes h3 accent ── */
+.build-notes__col h3 {
+  color: var(--ink) !important;
+  padding-bottom: 4px;
+  border-bottom: 3px solid var(--accent);
+  display: inline-block;
+}
+
+/* ============================================================
+   Comprehensive responsive overhaul
+   ============================================================ */
+
+/* 900px — stack the two-column layout */
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .layout__sticky {
+    position: static;
+  }
+  .layout__result {
+    order: -1; /* Result card above controls on mobile */
+  }
+  .masthead__tablet {
+    max-width: 100%;
+    border-radius: 20px !important;
+  }
+}
+
+/* 700px — tighter padding, smaller elements */
+@media (max-width: 700px) {
+  .app__shell {
+    padding: 12px 12px 48px;
+  }
+  .masthead {
+    margin-bottom: 20px;
+  }
+  .option-group,
+  .vibe-dial {
+    padding: 14px;
+  }
+  .option-group__title {
+    font-size: 17px;
+  }
+  .mixer-controls {
+    gap: 12px;
+  }
+  .result__actions {
+    gap: 8px;
+  }
+  .saved__list {
+    grid-template-columns: 1fr;
+  }
+  .build-notes__content {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .masthead__wordmark {
+    font-size: clamp(26px, 8vw, 44px);
+  }
+}
+
+/* 480px — single column chips, compact spacing */
+@media (max-width: 480px) {
+  .chip-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .chip__btn {
+    padding: 10px 10px;
+    gap: 8px;
+  }
+  .chip__emoji {
+    font-size: 18px;
+  }
+  .chip__label {
+    font-size: 13px;
+  }
+  .chip__blurb {
+    font-size: 11px;
+  }
+  .conversation-card__title {
+    font-size: clamp(20px, 5.5vw, 26px);
+  }
+  .card-line {
+    gap: 8px;
+  }
+  .card-line__value {
+    font-size: 14px;
+  }
+  .mix-action {
+    padding: 10px;
+    bottom: 10px;
+  }
+  .result--empty {
+    padding: 28px 16px;
+  }
+  .badge .glass-surface__children,
+  .badge:not(.glass-surface) {
+    padding: 14px 16px 12px;
+  }
+}
+
+/* 380px — very small phones */
+@media (max-width: 380px) {
+  .chip-grid {
+    grid-template-columns: 1fr;
+  }
+  .masthead__brand {
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+  .masthead__mark {
+    font-size: 28px;
+  }
+  .vibe-dial__ticks {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Touch — remove hover lifts on touch devices */
+@media (hover: none) {
+  .chip:hover,
+  .saved__item:hover,
+  .btn--primary:hover:not(:disabled) {
+    transform: none;
+    box-shadow: none;
+  }
 }
 
 /* ---------- Animations ---------- */
@@ -1112,6 +1408,40 @@ p {
 @keyframes pop {
   from { opacity: 0; transform: scale(0.85); }
   to { opacity: 1; transform: scale(1); }
+}
+@keyframes sticker-float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-7px); }
+}
+@keyframes chip-pop {
+  0%  { transform: scale(1); }
+  35% { transform: scale(1.07); }
+  65% { transform: scale(0.97); }
+  100%{ transform: scale(1); }
+}
+@keyframes badge-float {
+  0%, 100% { transform: translateY(0px) rotate(-0.4deg); }
+  50%       { transform: translateY(-5px) rotate(0.4deg); }
+}
+@keyframes deal-in-spring {
+  0%   { opacity: 0; transform: translateY(22px) scale(0.96); }
+  60%  { opacity: 1; transform: translateY(-4px) scale(1.01); }
+  80%  { transform: translateY(2px) scale(0.995); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes step-pop {
+  0%   { transform: scale(0.6); opacity: 0; }
+  70%  { transform: scale(1.15); opacity: 1; }
+  100% { transform: scale(1); }
+}
+@keyframes toast-slide {
+  from { opacity: 0; transform: translateY(6px) scale(0.94); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes pulse-ring {
+  0%   { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 60%, transparent); }
+  70%  { box-shadow: 0 0 0 12px color-mix(in srgb, var(--accent) 0%, transparent); }
+  100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 0%, transparent); }
 }
 
 /* Respect reduced-motion preferences */

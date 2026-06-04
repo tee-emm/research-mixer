@@ -1,9 +1,11 @@
 import { GlassSurface } from "./glass/GlassSurface";
+import { MastheadStickers } from "./Stickers";
 
-/** App masthead — Learners aesthetic: bold Syne wordmark, lime highlight, glass tablet. */
+/** App masthead — Learners aesthetic: bold Outfit wordmark, lime highlight, glass tablet, stickers. */
 export function Header() {
   return (
     <header className="masthead">
+      <MastheadStickers />
       <GlassSurface
         type="rounded"
         borderRadius={24}
