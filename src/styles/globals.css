@@ -1,39 +1,49 @@
 /* ============================================================
-   Research Mixer — design system + components
-   Soft off-white canvas, warm accents, tactile cards.
+   Research Mixer — design system
+   Aesthetic: joinlearners.com — cream canvas, lime accent,
+   bold Syne headings, flat editorial card palette + glass.
    ============================================================ */
 
 :root {
-  /* Surfaces */
-  --bg: #faf5ec;
-  --bg-2: #f3ead9;
-  --surface: #fffdf8;
-  --surface-sunken: #f7efe1;
-  --ink: #2c2422;
-  --ink-soft: #6b5f59;
-  --ink-faint: #9b8d84;
-  --line: #e9dcc8;
+  /* ── Surfaces (Learners cream palette) ── */
+  --bg:              #f2ede4;   /* warm parchment, Learners body bg */
+  --bg-2:            #ece7dd;
+  --surface:         #faf7f2;   /* near-white card surface */
+  --surface-sunken:  #ece8df;   /* sunken/inset areas */
+  --ink:             #0d0c0b;   /* near-black */
+  --ink-soft:        #4a4540;   /* body text */
+  --ink-faint:       #9a938c;   /* hints, labels */
+  --line:            #ddd8cf;   /* dividers */
 
-  /* Warm accent ramp */
-  --accent: #e8704a;
-  --accent-strong: #d4552f;
-  --accent-soft: #fbe3d6;
-  --gold: #f2a65a;
+  /* ── Brand accent: Learners lime ── */
+  --accent:          #c8f036;   /* lime green — Learners primary */
+  --accent-dark:     #9aba08;   /* hover state */
+  --accent-ink:      #0d0c0b;   /* text ON lime (dark, not white) */
+  --accent-soft:     #eefaaa;   /* tinted bg */
 
-  /* Per-vibe accent, overridden inline; default = brand accent */
-  --vibe-accent: var(--accent);
+  /* ── Per-vibe accent (overridden inline) ── */
+  --vibe-accent:     var(--accent);
 
-  /* Type */
-  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
-  --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  /* ── Learners event card palette ──
+     Used as glass tint overtones on chips / result card.     */
+  --learners-pink:   #f4a0a0;
+  --learners-purple: #b8b0e8;
+  --learners-cyan:   #85d9e8;
+  --learners-peach:  #f5b07a;
+  --learners-lime:   #c8f036;
+  --learners-lavender: #d4c8f0;
 
-  /* Shape & depth */
-  --radius-sm: 10px;
-  --radius: 16px;
-  --radius-lg: 22px;
-  --shadow-sm: 0 1px 2px rgba(60, 36, 34, 0.06), 0 2px 6px rgba(60, 36, 34, 0.05);
-  --shadow: 0 10px 30px -12px rgba(60, 36, 34, 0.22), 0 2px 8px rgba(60, 36, 34, 0.06);
-  --shadow-lg: 0 28px 60px -22px rgba(60, 36, 34, 0.34);
+  /* ── Typography ── */
+  --font-display: "Syne", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-body:    "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* ── Shape & depth ── */
+  --radius-sm:  8px;
+  --radius:     14px;
+  --radius-lg:  20px;
+  --shadow-sm:  0 1px 3px rgba(13, 12, 11, 0.06), 0 2px 8px rgba(13, 12, 11, 0.04);
+  --shadow:     0 8px 28px -10px rgba(13, 12, 11, 0.18), 0 2px 8px rgba(13, 12, 11, 0.05);
+  --shadow-lg:  0 24px 56px -18px rgba(13, 12, 11, 0.22), 0 8px 20px -8px rgba(13, 12, 11, 0.08);
 
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
@@ -47,8 +57,8 @@
   position: absolute;
   top: -999px;
   left: 12px;
-  background: var(--accent-strong);
-  color: #fff;
+  background: var(--accent);
+  color: var(--accent-ink);
   font-weight: 700;
   font-size: 14px;
   padding: 10px 18px;
@@ -68,11 +78,8 @@ body {
   margin: 0;
   font-family: var(--font-body);
   color: var(--ink);
-  background:
-    radial-gradient(1200px 600px at 85% -5%, rgba(242, 166, 90, 0.18), transparent 60%),
-    radial-gradient(900px 500px at -5% 10%, rgba(232, 112, 74, 0.12), transparent 55%),
-    var(--bg);
-  background-attachment: fixed;
+  /* Learners: flat warm cream. No gradients — the glass does the visual work. */
+  background: var(--bg);
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -81,8 +88,8 @@ body {
 h1, h2, h3 {
   margin: 0;
   font-family: var(--font-display);
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  font-weight: 800;        /* Syne ExtraBold — Learners heavy editorial style */
+  letter-spacing: -0.02em;
 }
 
 p {
@@ -91,7 +98,7 @@ p {
 
 /* Visible, consistent focus ring everywhere */
 :focus-visible {
-  outline: 3px solid var(--vibe-accent);
+  outline: 2.5px solid var(--ink);
   outline-offset: 2px;
   border-radius: 6px;
 }
@@ -111,10 +118,60 @@ p {
   overflow: hidden;
 }
 
+.glass-surface::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  border-radius: inherit;
+  background:
+    radial-gradient(120% 90% at 8% 0%, rgba(255, 255, 255, 0.24), transparent 34%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.10), transparent 28%, transparent 68%, rgba(255, 255, 255, 0.08));
+  opacity: 0.38;
+}
+
+.glass-surface::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  border-radius: inherit;
+  border: 1px solid rgba(255, 255, 255, 0.62);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.62),
+    inset 0 -1px 1px rgba(55, 83, 96, 0.08);
+}
+
+.glass-surface > .glass-container,
+.glass-surface > .glass-container canvas {
+  border-radius: inherit !important;
+}
+
+.glass-container canvas {
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.32),
+    0 14px 30px -28px rgba(24, 44, 58, 0.46) !important;
+}
+
+.glass-button {
+  box-shadow: var(--shadow-sm) !important;
+}
+
+/* Glass button text: dark ink, Syne bold, no text-shadow (Learners editorial) */
+.glass-button-text {
+  color: var(--ink) !important;
+  font-weight: 700 !important;
+  font-family: var(--font-display) !important;
+  text-shadow: none !important;
+  letter-spacing: -0.01em;
+}
+
 /** Children layer — sits above the WebGL canvas. */
 .glass-surface__children {
   position: relative;
-  z-index: 1;
+  z-index: 3;
   width: 100%;
   height: 100%;
 }
@@ -124,11 +181,11 @@ p {
  * Visually close to the glass look; zero WebGL.
  */
 .glass-surface--fallback {
-  background: rgba(255, 253, 248, 0.72) !important; /* --surface at 72% opacity */
-  -webkit-backdrop-filter: blur(14px) saturate(1.3);
-  backdrop-filter: blur(14px) saturate(1.3);
-  border: 1px solid rgba(255, 255, 255, 0.55);
-  box-shadow: 0 8px 28px -10px rgba(44, 36, 34, 0.18);
+  background: color-mix(in srgb, var(--surface) 85%, transparent) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(14px) saturate(1.2);
+  border: 1.5px solid var(--line);
+  box-shadow: var(--shadow-sm);
 }
 
 /** Disabled glass button: muted opacity, not clickable. */
@@ -151,16 +208,23 @@ p {
   margin: 0 auto;
   padding: clamp(22px, 3vw, 36px) clamp(24px, 4vw, 48px);
   border-radius: 32px;
+  box-shadow: 0 20px 54px -42px rgba(24, 44, 58, 0.48);
 }
 .masthead__tablet.glass-surface {
   border-radius: 32px;
+}
+.masthead__tablet.glass-surface--fallback {
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.22)) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(1.52) brightness(1.04);
+  backdrop-filter: blur(18px) saturate(1.52) brightness(1.04);
 }
 
 /* ---------- Layout shell ---------- */
 .app__shell {
   max-width: 1180px;
   margin: 0 auto;
-  padding: clamp(20px, 4vw, 48px) clamp(16px, 4vw, 40px) 64px;
+  padding: clamp(22px, 4vw, 52px) clamp(16px, 4vw, 40px) 64px;
 }
 
 .masthead {
@@ -176,25 +240,30 @@ p {
 
 .masthead__mark {
   font-size: clamp(28px, 5vw, 40px);
-  filter: drop-shadow(0 4px 8px rgba(212, 85, 47, 0.25));
   animation: float 5s var(--ease) infinite;
 }
 
 .masthead__wordmark {
   font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(30px, 6vw, 50px);
-  letter-spacing: -0.02em;
+  font-weight: 800;
+  font-size: clamp(32px, 6vw, 54px);
+  letter-spacing: -0.03em;
+  color: var(--ink);
 }
+/* "Mixer" gets the lime highlight — matches Learners brand pop */
 .masthead__wordmark span {
-  color: var(--accent-strong);
+  color: var(--ink);
+  background: var(--accent);
+  padding: 0 6px 2px;
+  border-radius: 6px;
 }
 
 .masthead__tagline {
   max-width: 560px;
   margin: 14px auto 0;
   color: var(--ink-soft);
-  font-size: clamp(15px, 2.2vw, 18px);
+  font-size: clamp(14px, 2vw, 17px);
+  font-weight: 400;
 }
 
 .layout {
@@ -218,6 +287,8 @@ p {
   }
 }
 
+/* No mobile-specific background overrides needed — flat cream scales fine */
+
 /* ---------- Section + group primitives ---------- */
 .section-title {
   font-size: 18px;
@@ -233,7 +304,7 @@ p {
 .option-group,
 .vibe-dial {
   background: var(--surface);
-  border: 1px solid var(--line);
+  border: 1.5px solid var(--line);
   border-radius: var(--radius-lg);
   padding: clamp(16px, 2.4vw, 22px);
   box-shadow: var(--shadow-sm);
@@ -250,14 +321,15 @@ p {
   flex: none;
   display: grid;
   place-items: center;
-  width: 30px;
-  height: 30px;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
-  background: var(--accent);
-  color: #fff;
-  font-weight: 700;
-  font-size: 15px;
-  box-shadow: 0 4px 10px -3px rgba(212, 85, 47, 0.6);
+  background: var(--accent);          /* lime green */
+  color: var(--accent-ink);           /* near-black on lime */
+  font-weight: 800;
+  font-size: 13px;
+  font-family: var(--font-display);
+  box-shadow: none;
 }
 
 .option-group__title {
@@ -290,7 +362,7 @@ p {
 /* Fallback / before-glass background */
 .chip.glass-surface--fallback,
 .chip:not(:has(.glass-container)) {
-  background: var(--surface-sunken);
+  background: rgba(255, 253, 248, 0.38);
 }
 
 .chip:hover {
@@ -303,12 +375,12 @@ p {
 }
 
 .chip--selected {
-  border-color: var(--accent);
-  box-shadow: 0 8px 20px -10px rgba(212, 85, 47, 0.55);
+  border-color: var(--vibe-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--vibe-accent) 30%, transparent);
 }
 .chip--selected.glass-surface--fallback,
 .chip--selected:not(:has(.glass-container)) {
-  background: var(--accent-soft);
+  background: color-mix(in srgb, var(--vibe-accent) 12%, var(--surface));
 }
 
 /**
@@ -368,7 +440,6 @@ p {
 }
 .vibe-dial .glass-surface--fallback {
   border-color: var(--line);
-  padding: clamp(16px, 2.4vw, 22px);
 }
 
 .vibe-dial__readout {
@@ -383,9 +454,9 @@ p {
 }
 .vibe-dial__name {
   font-family: var(--font-display);
-  font-weight: 600;
+  font-weight: 800;
   font-size: 20px;
-  color: var(--vibe-accent);
+  color: var(--ink);
 }
 .vibe-dial__blurb {
   color: var(--ink-soft);
@@ -461,54 +532,41 @@ p {
   transform: translateY(-1px);
 }
 .vibe-dial__tick.is-active {
-  color: #fff;
-  background: var(--tick-accent);
-  border-color: var(--tick-accent);
-  box-shadow: var(--shadow-sm);
+  color: var(--accent-ink);
+  background: var(--accent);           /* always lime for active tick */
+  border-color: var(--accent);
+  box-shadow: none;
 }
 
 /* ---------- Buttons ---------- */
 .btn {
-  font-family: inherit;
-  font-weight: 600;
+  font-family: var(--font-display);    /* Syne for buttons — Learners bold */
+  font-weight: 700;
   font-size: 15px;
   border: none;
   border-radius: 999px;
-  padding: 12px 20px;
+  padding: 12px 22px;
   cursor: pointer;
-  transition: transform 0.16s var(--ease), box-shadow 0.16s var(--ease),
-    background 0.16s var(--ease);
+  transition: transform 0.14s var(--ease), box-shadow 0.14s var(--ease),
+    background 0.14s var(--ease);
 }
 .btn:disabled {
   cursor: default;
+  opacity: 0.5;
 }
 
+/* Primary: Learners lime with dark ink */
 .btn--primary {
-  color: #fff;
-  background: linear-gradient(135deg, var(--accent), var(--accent-strong));
-  box-shadow: 0 12px 26px -10px rgba(212, 85, 47, 0.7);
+  color: var(--accent-ink);
+  background: var(--accent);
+  box-shadow: none;
 }
 .btn--primary:hover:not(:disabled) {
-  transform: translateY(-2px);
-  box-shadow: 0 18px 34px -12px rgba(212, 85, 47, 0.8);
+  background: var(--accent-dark);
+  transform: translateY(-1px);
 }
 .btn--primary:active:not(:disabled) {
   transform: translateY(0);
-}
-
-.btn--mix {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 17px;
-  padding: 15px 30px;
-}
-.btn--mix__shaker {
-  font-size: 20px;
-  display: inline-block;
-}
-.btn--mix.is-mixing .btn--mix__shaker {
-  animation: shake 0.55s var(--ease) infinite;
 }
 
 .mix-action {
@@ -521,12 +579,12 @@ p {
   gap: 8px;
   margin-top: 4px;
   padding: 14px;
-  background: rgba(255, 253, 248, 0.82); /* --surface at 82% */
-  -webkit-backdrop-filter: blur(10px) saturate(1.2);
-  backdrop-filter: blur(10px) saturate(1.2);
-  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  border: 1.5px solid var(--line);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow);
+  box-shadow: var(--shadow-sm);
 }
 .mix-action__hint {
   font-size: 12.5px;
@@ -540,14 +598,17 @@ p {
   box-shadow: var(--shadow-sm);
 }
 .btn--ghost:hover:not(:disabled) {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow);
-  border-color: var(--vibe-accent);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+  border-color: var(--ink);
 }
 .btn--ghost.is-active {
-  background: var(--accent-soft);
+  background: var(--accent);
   border-color: var(--accent);
-  color: var(--accent-strong);
+  color: var(--accent-ink);
+}
+.glass-btn-fallback--disabled {
+  opacity: 0.48;
 }
 
 /* ---------- Result panel ---------- */
@@ -561,9 +622,10 @@ p {
   align-items: center;
   text-align: center;
   background: var(--surface);
-  border: 1.5px dashed var(--line);
+  border: 1.5px solid var(--line);
   border-radius: var(--radius-lg);
   padding: 40px 28px;
+  box-shadow: var(--shadow-sm);
 }
 .result__empty-title {
   font-size: 22px;
@@ -615,22 +677,21 @@ p {
 
 /* The conversation card itself */
 .conversation-card {
-  border-top: 5px solid var(--vibe-accent);
+  border-top: 4px solid var(--vibe-accent);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-lg);
+  box-shadow: var(--shadow);
   animation: deal-in 0.5s var(--ease) both;
   overflow: hidden;
 }
-/* When glass is active, the glass-surface class handles bg/border.
-   Fallback (no glass) gets explicit surface styles. */
+/* Fallback surface */
 .conversation-card.glass-surface--fallback,
 .conversation-card:not(.glass-surface) {
   background: var(--surface);
-  border: 1px solid var(--line);
-  border-top: 5px solid var(--vibe-accent);
+  border: 1.5px solid var(--line);
+  border-top: 4px solid var(--vibe-accent);
   padding: clamp(18px, 2.6vw, 26px);
 }
-/* Inner content padding when glass-surface children layer wraps content */
+/* Inner content padding inside the glass children wrapper */
 .conversation-card .glass-surface__children {
   padding: clamp(18px, 2.6vw, 26px);
 }
@@ -638,6 +699,7 @@ p {
   animation: shuffle-out 0.6s var(--ease) both;
 }
 
+/* Learners-style tags: small bold pill labels */
 .conversation-card__tags {
   display: flex;
   flex-wrap: wrap;
@@ -645,23 +707,26 @@ p {
   margin-bottom: 12px;
 }
 .tag {
-  font-size: 11.5px;
-  font-weight: 600;
-  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  font-family: var(--font-display);
+  padding: 3px 10px;
   border-radius: 999px;
   background: var(--surface-sunken);
   color: var(--ink-soft);
-  border: 1px solid var(--line);
+  border: 1.5px solid var(--line);
 }
 .tag--vibe {
-  background: var(--accent-soft); /* ~14% accent on white — matches warm default */
-  color: var(--vibe-accent);
-  border-color: rgba(232, 112, 74, 0.40); /* default accent at 40% opacity */
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: transparent;
 }
 
 .conversation-card__title {
   font-size: clamp(22px, 3.4vw, 28px);
-  line-height: 1.15;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
   margin-bottom: 4px;
 }
 
@@ -708,7 +773,11 @@ p {
 /* Fallback / no-glass background */
 .badge.glass-surface--fallback,
 .badge:not(.glass-surface) {
-  background: linear-gradient(150deg, #fef1ea, #fff); /* ~16% warm accent on white */
+  background: linear-gradient(150deg, rgba(254, 241, 234, 0.70), rgba(255, 255, 255, 0.50));
+  -webkit-backdrop-filter: blur(18px) saturate(1.24);
+  backdrop-filter: blur(18px) saturate(1.24);
+}
+.badge:not(.glass-surface) {
   padding: 20px 22px 16px;
 }
 /* Content padding when glass wraps the badge */
@@ -722,7 +791,7 @@ p {
   top: 0;
   left: 0;
   right: 0;
-  height: 8px;
+  height: 6px;
   background: var(--vibe-accent);
   z-index: 2;
 }
@@ -744,7 +813,7 @@ p {
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--vibe-accent);
+  color: var(--ink-soft);
 }
 .badge__topic {
   font-family: var(--font-display);
@@ -776,14 +845,16 @@ p {
 .mix-glass-host .glass-button-text {
   font-size: 17px !important;
   font-weight: 700;
+  color: #fff !important;
   font-family: var(--font-body) !important;
+  text-shadow: 0 1px 14px rgba(75, 39, 28, 0.58);
 }
 /* Orange tint override for the mix CTA — push warm accent through */
 .mix-glass-host .glass-container::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(135deg, rgba(232,112,74,0.35), rgba(212,85,47,0.28));
+  background: linear-gradient(135deg, rgba(232,112,74,0.44), rgba(212,85,47,0.34));
   border-radius: inherit;
   pointer-events: none;
 }
@@ -793,6 +864,10 @@ p {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
+}
+.result__actions .glass-button-text {
+  color: var(--ink) !important;
+  font-size: 14px !important;
 }
 .result__actions .btn {
   flex: 1 1 auto;
@@ -816,7 +891,9 @@ p {
 /* ---------- Saved cards ---------- */
 .saved {
   margin-top: clamp(28px, 5vw, 48px);
-  background: var(--surface);
+  background: var(--surface-panel-strong);
+  -webkit-backdrop-filter: blur(20px) saturate(1.22);
+  backdrop-filter: blur(20px) saturate(1.22);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   padding: clamp(18px, 2.6vw, 24px);
@@ -831,7 +908,7 @@ p {
 .saved__count {
   font-size: 12px;
   font-weight: 700;
-  color: #fff;
+  color: var(--accent-ink);
   background: var(--accent);
   border-radius: 999px;
   min-width: 22px;
@@ -860,7 +937,9 @@ p {
 /* Fallback / no-glass background */
 .saved__item.glass-surface--fallback,
 .saved__item:not(.glass-surface) {
-  background: var(--surface-sunken);
+  background: rgba(255, 253, 248, 0.42);
+}
+.saved__item:not(.glass-surface) {
   padding: 12px 14px;
 }
 /* Content padding when glass is active */
@@ -919,7 +998,9 @@ p {
   margin-top: 18px;
 }
 .build-notes__details {
-  background: var(--surface);
+  background: var(--surface-panel-strong);
+  -webkit-backdrop-filter: blur(20px) saturate(1.22);
+  backdrop-filter: blur(20px) saturate(1.22);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sm);
@@ -1001,6 +1082,7 @@ p {
   margin-top: 36px;
   color: var(--ink-faint);
   font-size: 13px;
+  font-weight: 500;
 }
 
 /* ---------- Animations ---------- */

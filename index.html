@@ -11,8 +11,12 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!--
+      Syne: heavy geometric display (Learners heading aesthetic).
+      Inter: body copy.
+    -->
     <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <!-- Liquid Glass vendor styles -->
@@ -37,16 +41,17 @@
 
       // Set baseline glass controls before any instance is constructed.
       // blurRadius is baked at shader setup and cannot be changed live.
+      // Tuned for the flat cream Learners background — subtler refraction.
       window.glassControls = {
-        blurRadius: window.innerWidth < 600 ? 3.5 : 6.0,
-        edgeIntensity: 0.02,
-        rimIntensity: 0.08,
-        baseIntensity: 0.018,
-        edgeDistance: 0.15,
-        rimDistance: 0.8,
-        baseDistance: 0.1,
-        cornerBoost: 0.02,
-        rippleEffect: 0.08,
+        blurRadius:    window.innerWidth < 600 ? 4.0 : 7.0,
+        edgeIntensity: 0.016,
+        rimIntensity:  0.065,
+        baseIntensity: 0.012,
+        edgeDistance:  0.18,
+        rimDistance:   0.85,
+        baseDistance:  0.12,
+        cornerBoost:   0.014,
+        rippleEffect:  0.05,
       };
 
       window.__liquidGlassReady =

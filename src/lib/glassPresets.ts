@@ -11,11 +11,11 @@ interface GlassPreset {
 
 /** Per-vibe glass presets. Tuned to match each vibe's character. */
 export const GLASS_PRESETS: Record<VibeId, GlassPreset> = {
-  warm:      { edgeIntensity: 0.020, rimIntensity: 0.08, baseIntensity: 0.018, tintOpacity: 0.22 },
-  direct:    { edgeIntensity: 0.016, rimIntensity: 0.06, baseIntensity: 0.012, tintOpacity: 0.16 },
-  playful:   { edgeIntensity: 0.026, rimIntensity: 0.10, baseIntensity: 0.022, tintOpacity: 0.26 },
-  strategic: { edgeIntensity: 0.014, rimIntensity: 0.05, baseIntensity: 0.010, tintOpacity: 0.14 },
-  spicy:     { edgeIntensity: 0.030, rimIntensity: 0.12, baseIntensity: 0.028, tintOpacity: 0.32 },
+  warm:      { edgeIntensity: 0.010, rimIntensity: 0.036, baseIntensity: 0.008, tintOpacity: 0.08 },
+  direct:    { edgeIntensity: 0.008, rimIntensity: 0.028, baseIntensity: 0.006, tintOpacity: 0.06 },
+  playful:   { edgeIntensity: 0.013, rimIntensity: 0.044, baseIntensity: 0.010, tintOpacity: 0.09 },
+  strategic: { edgeIntensity: 0.007, rimIntensity: 0.024, baseIntensity: 0.005, tintOpacity: 0.05 },
+  spicy:     { edgeIntensity: 0.016, rimIntensity: 0.052, baseIntensity: 0.012, tintOpacity: 0.10 },
 };
 
 /**
@@ -55,5 +55,6 @@ export function applyGlassPresetGlobal(vibeId: VibeId): void {
     window.glassControls.baseIntensity = preset.baseIntensity;
     // blurRadius intentionally left unchanged.
   }
-  window.Container?.instances.forEach((inst) => applyGlass(inst, preset));
+  const { tintOpacity: _tintOpacity, ...livePreset } = preset;
+  window.Container?.instances.forEach((inst) => applyGlass(inst, livePreset));
 }

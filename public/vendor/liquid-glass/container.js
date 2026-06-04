@@ -511,7 +511,8 @@ class Container {
         }
         float mask = 1.0 - smoothstep(-1.0, 1.0, maskDistance);
         
-        gl_FragColor = vec4(color.rgb, mask);
+        float materialAlpha = 0.07 + rimIntensity * 0.18 + edgeIntensity * 0.08;
+        gl_FragColor = vec4(color.rgb, mask * materialAlpha);
       }
     `
 

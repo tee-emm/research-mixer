@@ -1,8 +1,9 @@
 import type { Vibe } from "../lib/types";
 
 /**
- * Vibe Dial — the tone modifier. Order matters: the dial is a 1-D slider that
- * runs from Warm → Spicy, so this array doubles as the dial's stops.
+ * Vibe Dial — the tone modifier. Accent colours now map to the Learners
+ * editorial card palette (peach, cyan, pink, purple, lime) so vibe-accented
+ * glass tints and selected chips read on the cream background.
  */
 export const VIBES: Vibe[] = [
   {
@@ -10,7 +11,7 @@ export const VIBES: Vibe[] = [
     label: "Warm",
     emoji: "🫶",
     blurb: "Generous, encouraging, human first.",
-    accent: "#E8895C",
+    accent: "#f5b07a",   // Learners peach/orange
     tone: "warm and encouraging",
   },
   {
@@ -18,7 +19,7 @@ export const VIBES: Vibe[] = [
     label: "Direct",
     emoji: "🎯",
     blurb: "Clear, concise, no throat-clearing.",
-    accent: "#3F7E8C",
+    accent: "#85d9e8",   // Learners cyan
     tone: "clear and direct",
   },
   {
@@ -26,7 +27,7 @@ export const VIBES: Vibe[] = [
     label: "Playful",
     emoji: "🎈",
     blurb: "Light, curious, a little cheeky.",
-    accent: "#C2548F",
+    accent: "#f4a0a0",   // Learners salmon pink
     tone: "playful and curious",
   },
   {
@@ -34,7 +35,7 @@ export const VIBES: Vibe[] = [
     label: "Strategic",
     emoji: "♟️",
     blurb: "Outcome-focused and big-picture.",
-    accent: "#6B5BA6",
+    accent: "#b8b0e8",   // Learners lavender purple
     tone: "strategic and outcome-focused",
   },
   {
@@ -42,7 +43,7 @@ export const VIBES: Vibe[] = [
     label: "Spicy but professional",
     emoji: "🌶️",
     blurb: "Honest, opinionated, still kind.",
-    accent: "#C8453B",
+    accent: "#c8f036",   // Learners lime — the boldest accent
     tone: "candid and a little spicy, but still kind",
   },
 ];

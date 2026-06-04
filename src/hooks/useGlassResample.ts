@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useRef } from "react";
 
+let pendingRaf = 0;
+
 /** Call `updateSizeFromDOM + render` on all live instances in one rAF batch. */
 function resampleAll(): void {
   if (!window.Container?.instances?.length) return;
@@ -7,10 +9,13 @@ function resampleAll(): void {
     .requestIdleCallback;
 
   const run = () => {
+    cancelAnimationFrame(pendingRaf);
     requestAnimationFrame(() => {
       window.Container.instances.forEach((inst) => {
         inst.updateSizeFromDOM();
-        inst.render?.();
+      });
+      pendingRaf = requestAnimationFrame(() => {
+        window.Container.instances.forEach((inst) => inst.render?.());
       });
     });
   };
@@ -55,16 +60,23 @@ export function useGlassResample(deps: unknown[]): { triggerResample(): void } {
     return () => { window.removeEventListener("resize", onResize); clearTimeout(resizeTimer); };
   }, []);
 
-  // Scroll (debounced 150ms — scrollend where available).
+  // Scroll (use scrollend where available, with debounced scroll fallback).
   useEffect(() => {
     let scrollTimer: ReturnType<typeof setTimeout>;
     const onScroll = () => {
       clearTimeout(scrollTimer);
       scrollTimer = setTimeout(resampleAll, 150);
     };
+    const onScrollEnd = () => {
+      clearTimeout(scrollTimer);
+      resampleAll();
+    };
+
     window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("scrollend", onScrollEnd, { passive: true });
     return () => {
       window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("scrollend", onScrollEnd);
       clearTimeout(scrollTimer);
     };
   }, []);

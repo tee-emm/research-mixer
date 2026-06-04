@@ -43,7 +43,8 @@ export function VibeDial({ step, value, onChange }: VibeDialProps) {
         ref={dialRef}
         type="rounded"
         borderRadius={22}
-        tintOpacity={0.22}
+        tintOpacity={0.06}
+        webgl={false}
         style={{ borderRadius: 22 }}
       >
         <header className="option-group__head">

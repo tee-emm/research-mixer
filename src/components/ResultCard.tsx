@@ -109,8 +109,9 @@ export function ResultCard({ card, isMixing, isSaved, onSave }: ResultCardProps)
         key={card.id}
         type="rounded"
         borderRadius={22}
-        tintOpacity={0.2}
+        tintOpacity={0.07}
         className="conversation-card"
+        webgl={false}
       >
         <article aria-live="polite">
           <header className="conversation-card__head">
@@ -157,7 +158,7 @@ export function ResultCard({ card, isMixing, isSaved, onSave }: ResultCardProps)
         <GlassButton
           type="pill"
           size={14}
-          tintOpacity={0.2}
+          tintOpacity={0.08}
           text="📋 Copy card"
           ariaLabel="Copy card to clipboard"
           onClick={onCopy}
@@ -165,7 +166,7 @@ export function ResultCard({ card, isMixing, isSaved, onSave }: ResultCardProps)
         <GlassButton
           type="pill"
           size={14}
-          tintOpacity={0.2}
+          tintOpacity={0.08}
           text="📤 Share"
           ariaLabel="Share this card"
           onClick={onShare}
@@ -173,7 +174,7 @@ export function ResultCard({ card, isMixing, isSaved, onSave }: ResultCardProps)
         <GlassButton
           type="pill"
           size={14}
-          tintOpacity={isSaved ? 0.4 : 0.2}
+          tintOpacity={isSaved ? 0.12 : 0.08}
           text={isSaved ? "✓ Saved" : "🔖 Save for later"}
           ariaLabel={isSaved ? "Card saved" : "Save card for later"}
           disabled={isSaved}

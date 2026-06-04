@@ -453,7 +453,8 @@ class Button extends Container {
         }
         float mask = 1.0 - smoothstep(-1.0, 1.0, maskDistance);
         
-        gl_FragColor = vec4(finalTinted, mask);
+        float materialAlpha = 0.14 + rimIntensity * 0.22 + edgeIntensity * 0.10;
+        gl_FragColor = vec4(finalTinted, mask * materialAlpha);
       }
     `
 

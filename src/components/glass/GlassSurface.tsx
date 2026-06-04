@@ -5,11 +5,11 @@ import React, {
   useRef,
   useState,
 } from "react";
-import type { GlassContainerInstance } from "../../types/liquid-glass";
+import type { GlassContainerInstance, GlassGlRefs } from "../../types/liquid-glass";
 import { useGlassReady } from "../../hooks/useGlassReady";
 
 /** Maximum number of live WebGL instances before we fall back to CSS. */
-const INSTANCE_CAP = 32;
+const INSTANCE_CAP = 16;
 
 interface GlassSurfaceProps {
   type?: "rounded" | "circle" | "pill";
@@ -18,12 +18,28 @@ interface GlassSurfaceProps {
   className?: string;
   style?: React.CSSProperties;
   children?: React.ReactNode;
+  /** Set false for low-priority surfaces that should use the CSS glass fallback. */
+  webgl?: boolean;
   onReady?: (instance: GlassContainerInstance) => void;
 }
 
 export interface GlassSurfaceHandle {
   instance: GlassContainerInstance | null;
   rerender(): void;
+}
+
+function pushTintOpacity(
+  instance: GlassContainerInstance | null,
+  tintOpacity: number,
+): void {
+  if (!instance) return;
+  instance.tintOpacity = tintOpacity;
+
+  const refs = instance.gl_refs as Partial<GlassGlRefs>;
+  if (!refs?.gl || !refs.tintOpacityLoc) return;
+
+  refs.gl.uniform1f(refs.tintOpacityLoc, tintOpacity);
+  instance.render?.();
 }
 
 /**
@@ -52,6 +68,7 @@ const GlassSurface = forwardRef<GlassSurfaceHandle, GlassSurfaceProps>(
       className = "",
       style,
       children,
+      webgl = true,
       onReady,
     },
     ref,
@@ -59,13 +76,24 @@ const GlassSurface = forwardRef<GlassSurfaceHandle, GlassSurfaceProps>(
     const hostRef = useRef<HTMLDivElement>(null);
     const instanceRef = useRef<GlassContainerInstance | null>(null);
     const rafRef = useRef<number | undefined>(undefined);
+    const onReadyRef = useRef(onReady);
+    const optionsRef = useRef({ type, borderRadius, tintOpacity });
     const [inView, setInView] = useState(false);
     const [useFallback, setUseFallback] = useState(false);
+    const [glassActive, setGlassActive] = useState(false);
     const { ready, fallback } = useGlassReady();
+
+    onReadyRef.current = onReady;
+    optionsRef.current = { type, borderRadius, tintOpacity };
 
     // Lazy init: wait until the host is near the viewport.
     useEffect(() => {
       if (!hostRef.current) return;
+      if (!("IntersectionObserver" in window)) {
+        setInView(true);
+        return;
+      }
+
       const el = hostRef.current;
       const io = new IntersectionObserver(
         ([entry]) => {
@@ -80,10 +108,14 @@ const GlassSurface = forwardRef<GlassSurfaceHandle, GlassSurfaceProps>(
       return () => io.disconnect();
     }, []);
 
+    useEffect(() => {
+      if (fallback) setUseFallback(true);
+    }, [fallback]);
+
     // Construct the Container once ready + in-view.
     useEffect(() => {
       if (!ready || !inView || !hostRef.current) return;
-      if (fallback) { setUseFallback(true); return; }
+      if (!webgl || fallback || useFallback || instanceRef.current) return;
 
       // Instance cap — fall back gracefully rather than hammering WebGL.
       if (window.Container.instances.length >= INSTANCE_CAP) {
@@ -92,7 +124,8 @@ const GlassSurface = forwardRef<GlassSurfaceHandle, GlassSurfaceProps>(
       }
 
       const host = hostRef.current;
-      const inst = new window.Container({ type, borderRadius, tintOpacity });
+      const opts = optionsRef.current;
+      const inst = new window.Container(opts);
       instanceRef.current = inst;
 
       // Make inst.element fill the host absolutely.
@@ -106,7 +139,7 @@ const GlassSurface = forwardRef<GlassSurfaceHandle, GlassSurfaceProps>(
       host.insertBefore(el, host.firstChild);
 
       inst.updateSizeFromDOM();
-      onReady?.(inst);
+      onReadyRef.current?.(inst);
 
       // ResizeObserver: coalesce into one rAF per frame.
       const ro = new ResizeObserver(() => {
@@ -115,7 +148,21 @@ const GlassSurface = forwardRef<GlassSurfaceHandle, GlassSurfaceProps>(
       });
       ro.observe(host);
 
+      let activeRaf = 0;
+      let cancelled = false;
+      const markActiveWhenRenderable = () => {
+        if (cancelled) return;
+        if (inst.webglInitialized || inst.render) {
+          setGlassActive(true);
+          return;
+        }
+        activeRaf = requestAnimationFrame(markActiveWhenRenderable);
+      };
+      activeRaf = requestAnimationFrame(markActiveWhenRenderable);
+
       return () => {
+        cancelled = true;
+        cancelAnimationFrame(activeRaf);
         ro.disconnect();
         cancelAnimationFrame(rafRef.current!);
         // Detach from DOM.
@@ -124,8 +171,13 @@ const GlassSurface = forwardRef<GlassSurfaceHandle, GlassSurfaceProps>(
         const idx = window.Container.instances.indexOf(inst);
         if (idx > -1) window.Container.instances.splice(idx, 1);
         instanceRef.current = null;
+        setGlassActive(false);
       };
-    }, [ready, fallback, inView, type, borderRadius, tintOpacity, onReady]);
+    }, [ready, fallback, inView, useFallback, webgl]);
+
+    useEffect(() => {
+      pushTintOpacity(instanceRef.current, tintOpacity);
+    }, [tintOpacity]);
 
     useImperativeHandle(ref, () => ({
       get instance() { return instanceRef.current; },
@@ -134,9 +186,10 @@ const GlassSurface = forwardRef<GlassSurfaceHandle, GlassSurfaceProps>(
       },
     }));
 
+    const cssFallback = !webgl || fallback || useFallback || !ready || !inView || !glassActive;
     const hostClass = [
       "glass-surface",
-      useFallback || fallback ? "glass-surface--fallback" : "",
+      cssFallback ? "glass-surface--fallback" : "",
       className,
     ]
       .filter(Boolean)

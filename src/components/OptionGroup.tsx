@@ -1,5 +1,6 @@
 import type { Ingredient } from "../lib/types";
 import { GlassSurface } from "./glass/GlassSurface";
+import type React from "react";
 
 interface OptionGroupProps<Id extends string> {
   step: number;
@@ -7,6 +8,7 @@ interface OptionGroupProps<Id extends string> {
   hint: string;
   options: ReadonlyArray<Ingredient<Id>>;
   value: Id;
+  accent?: string;
   onChange: (id: Id) => void;
 }
 
@@ -21,6 +23,7 @@ export function OptionGroup<Id extends string>({
   hint,
   options,
   value,
+  accent,
   onChange,
 }: OptionGroupProps<Id>) {
   const groupId = `group-${title.replace(/\s+/g, "-").toLowerCase()}`;
@@ -47,8 +50,14 @@ export function OptionGroup<Id extends string>({
               key={opt.id}
               type="rounded"
               borderRadius={20}
-              tintOpacity={selected ? 0.42 : 0.16}
+              tintOpacity={selected ? 0.08 : 0.04}
               className={`chip${selected ? " chip--selected" : ""}`}
+              webgl={selected}
+              style={
+                selected && accent
+                  ? ({ "--vibe-accent": accent } as React.CSSProperties)
+                  : undefined
+              }
             >
               {/*
                * The <button> is the real interactive / accessible node.

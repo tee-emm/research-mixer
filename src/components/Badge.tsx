@@ -21,8 +21,9 @@ export function Badge({ card }: BadgeProps) {
     <GlassSurface
       type="rounded"
       borderRadius={16}
-      tintOpacity={0.4}
+      tintOpacity={0.08}
       className="badge"
+      webgl={false}
       style={{ ["--vibe-accent" as string]: vibe.accent } as React.CSSProperties}
     >
       <div

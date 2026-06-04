@@ -32,7 +32,8 @@ export default function App() {
   // Resample after the mix animation completes.
   useEffect(() => {
     if (!mixer.isMixing) {
-      setTimeout(triggerResample, 650); // after deal-in animation
+      const timer = setTimeout(triggerResample, 650); // after deal-in animation
+      return () => clearTimeout(timer);
     }
   }, [mixer.isMixing, triggerResample]);
 

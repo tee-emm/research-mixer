@@ -4,6 +4,7 @@ import { GlassButton } from "./glass/GlassButton";
 import { MOODS } from "../data/moods";
 import { GOALS } from "../data/goals";
 import { SETTINGS } from "../data/settings";
+import { VIBE_BY_ID } from "../data/vibes";
 import type { GoalId, MoodId, SettingId, VibeId } from "../lib/types";
 
 interface MixerControlsProps {
@@ -33,6 +34,7 @@ export function MixerControls({
   onMix,
 }: MixerControlsProps) {
   const mixLabel = isMixing ? "Mixing…" : "🍸  Mix my card";
+  const vibeAccent = VIBE_BY_ID[vibeId].accent;
 
   return (
     <div className="mixer-controls">
@@ -42,6 +44,7 @@ export function MixerControls({
         hint="Pick the feeling you're bringing to the room."
         options={MOODS}
         value={moodId}
+        accent={vibeAccent}
         onChange={setMoodId}
       />
       <OptionGroup
@@ -50,6 +53,7 @@ export function MixerControls({
         hint="What do you actually want out of this?"
         options={GOALS}
         value={goalId}
+        accent={vibeAccent}
         onChange={setGoalId}
       />
       <OptionGroup
@@ -58,6 +62,7 @@ export function MixerControls({
         hint="Where is this conversation happening?"
         options={SETTINGS}
         value={settingId}
+        accent={vibeAccent}
         onChange={setSettingId}
       />
       <VibeDial step={4} value={vibeId} onChange={setVibeId} />
@@ -66,7 +71,7 @@ export function MixerControls({
         <GlassButton
           type="pill"
           size={18}
-          tintOpacity={0.5}
+          tintOpacity={0.18}
           text={mixLabel}
           ariaLabel={isMixing ? "Mixing your card" : "Mix my card"}
           disabled={isMixing}

@@ -13,7 +13,7 @@ import React, { forwardRef, useEffect, useImperativeHandle, useRef, useState } f
 import type { GlassContainerInstance } from "../../types/liquid-glass";
 import { useGlassReady } from "../../hooks/useGlassReady";
 
-const INSTANCE_CAP = 32; // raised: 18 chips + masthead + dial + card + badge + 4 buttons = 26
+const INSTANCE_CAP = 16;
 
 interface GlassButtonProps {
   type?: "rounded" | "circle" | "pill";
@@ -51,7 +51,7 @@ const GlassButton = forwardRef<GlassButtonHandle, GlassButtonProps>(
     ref,
   ) {
     if (text !== undefined && children !== undefined) {
-      console.warn(
+      if (import.meta.env.DEV) console.warn(
         "GlassButton: pass either `text` or `children`, not both. `children` ignored.",
       );
     }
@@ -147,10 +147,9 @@ const GlassButton = forwardRef<GlassButtonHandle, GlassButtonProps>(
     if (fallback) {
       return (
         <button
-          className={`btn btn--ghost glass-btn-fallback ${disabled ? "is-active" : ""} ${className}`}
+          className={`btn btn--ghost glass-btn-fallback ${disabled ? "glass-btn-fallback--disabled" : ""} ${className}`}
           disabled={disabled}
           aria-label={ariaLabel ?? text}
-          aria-pressed={disabled ? true : undefined}
           onClick={() => !disabled && onClickRef.current?.()}
         >
           {children ?? text}
@@ -169,10 +168,9 @@ const GlassButton = forwardRef<GlassButtonHandle, GlassButtonProps>(
         {/* Instance-cap or not-yet-ready: render a visible fallback inside the host */}
         {(capped || !glassActive) && (
           <button
-            className={`btn btn--ghost glass-btn-fallback ${disabled ? "is-active" : ""}`}
+            className={`btn btn--ghost glass-btn-fallback ${disabled ? "glass-btn-fallback--disabled" : ""}`}
             disabled={disabled}
             aria-label={ariaLabel ?? text}
-            aria-pressed={disabled ? true : undefined}
             onClick={() => !disabled && onClickRef.current?.()}
             style={glassActive ? { display: "none" } : undefined}
           >

@@ -29,6 +29,11 @@ npm run build    # type-check + production build to dist/
 ## Project structure
 
 ```
+public/vendor/
+  liquid-glass/   container.js, button.js, glass.css, LICENSE
+  html2canvas/    html2canvas.min.js, LICENSE
+public/assets/
+  research-mixer-glass-backdrop.png  Visual content layer for refraction
 src/
   data/            Reusable ingredient data objects + copy templates
     moods.ts goals.ts settings.ts vibes.ts templates.ts
@@ -38,12 +43,17 @@ src/
     storage.ts     CardStore seam for saved cards (localStorage today)
     share.ts       Clipboard + Web Share helpers
     random.ts      Seeded PRNG for reproducible "re-mix" variants
+    glassPresets.ts  Vibe-aware WebGL glass tuning
   hooks/
     useResearchMixer.ts   Central app state
+    useGlassReady.ts      Script/WebGL/reduced-motion readiness gate
+    useGlassResample.ts   Throttled glass resize/render refreshes
   components/
     Header, MixerControls, OptionGroup, VibeDial,
     ResultCard, Badge, SavedCards, BuildNotes
+    glass/GlassSurface.tsx, glass/GlassButton.tsx
   styles/globals.css       Design system + animations
+  types/liquid-glass.d.ts  Ambient types for the vendored scripts
 ```
 
 ## Designed-in seams
@@ -59,3 +69,34 @@ src/
   collections.
 - **Accessible.** Real radio groups, a native range dial, visible focus rings,
   and `prefers-reduced-motion` support.
+
+## Glass layer
+
+The liquid glass treatment pairs the app's warm analog mixer metaphor with a
+cool refractive surface language. The goal is tactile and polished without
+turning the UX research workflow into a toy.
+
+The WebGL effect is provided by `dashersw/liquid-glass-js`, vendored in
+`public/vendor/` alongside `html2canvas`. React talks to those scripts through
+`GlassSurface` and `GlassButton`, typed by `src/types/liquid-glass.d.ts`; vibe
+changes are tuned in one place, `src/lib/glassPresets.ts`.
+
+The backdrop in `public/assets/research-mixer-glass-backdrop.png` is part of
+the glass system, not decoration. Liquid Glass needs visual content beneath it:
+the generated image supplies color, caustics, ribbons, translucent cards, and
+quiet ivory space for the lenses to bend while keeping the app controls readable.
+
+The UI intentionally separates content material from controls. Large readable
+surfaces use CSS translucent material with backdrop blur; WebGL Liquid Glass is
+reserved for selected chips and command buttons where refraction can stay crisp
+instead of becoming cloudy rectangular panels. The vendored shader alpha is
+tuned so the center stays clear while rim/edge definition carries the material.
+
+The glass layer is removable by design. Replace `GlassSurface` with a regular
+CSS surface element, swap `GlassButton` for native buttons, and delete
+`public/vendor/`. The data layer, generator, saved-card store, and share logic
+do not depend on the glass implementation.
+
+WebGL is required for the full refractive experience. Browsers without WebGL,
+users with reduced motion enabled, or surfaces above the instance cap get an
+automatic CSS frosted fallback.
