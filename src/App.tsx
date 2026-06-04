@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { Header } from "./components/Header";
 import { MixerControls } from "./components/MixerControls";
+import { ShakerPanel } from "./components/ShakerPanel";
 import { ResultCard } from "./components/ResultCard";
 import { SavedCards } from "./components/SavedCards";
 import { BuildNotes } from "./components/BuildNotes";
@@ -58,18 +59,26 @@ export default function App() {
               setGoalId={mixer.setGoalId}
               setSettingId={mixer.setSettingId}
               setVibeId={mixer.setVibeId}
-              isMixing={mixer.isMixing}
-              onMix={mixer.mix}
             />
           </div>
 
           <aside className="layout__result">
             <div className="layout__sticky">
+              <ShakerPanel
+                moodId={mixer.moodId}
+                goalId={mixer.goalId}
+                settingId={mixer.settingId}
+                vibeId={mixer.vibeId}
+                isMixing={mixer.isMixing}
+                hasCard={!!mixer.card}
+                onMix={mixer.mix}
+              />
               <ResultCard
                 card={mixer.card}
                 isMixing={mixer.isMixing}
                 isSaved={mixer.isCurrentSaved}
                 onSave={mixer.saveCurrent}
+                onRemix={mixer.mix}
               />
             </div>
           </aside>

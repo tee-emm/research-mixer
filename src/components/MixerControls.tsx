@@ -1,6 +1,5 @@
 import { OptionGroup } from "./OptionGroup";
 import { VibeDial } from "./VibeDial";
-import { GlassButton } from "./glass/GlassButton";
 import { MOODS } from "../data/moods";
 import { GOALS } from "../data/goals";
 import { SETTINGS } from "../data/settings";
@@ -16,11 +15,13 @@ interface MixerControlsProps {
   setGoalId: (id: GoalId) => void;
   setSettingId: (id: SettingId) => void;
   setVibeId: (id: VibeId) => void;
-  isMixing: boolean;
-  onMix: () => void;
 }
 
-/** The left-hand "bar": the four ingredient selectors plus the glass Mix CTA. */
+/**
+ * The "bar back" — the four ingredient selectors. The generate CTA now lives
+ * in the ShakerPanel ("Your Mix"), so this column is purely about choosing
+ * what goes into the shaker.
+ */
 export function MixerControls({
   moodId,
   goalId,
@@ -30,10 +31,7 @@ export function MixerControls({
   setGoalId,
   setSettingId,
   setVibeId,
-  isMixing,
-  onMix,
 }: MixerControlsProps) {
-  const mixLabel = isMixing ? "Mixing…" : "🍸  Mix my card";
   const vibeAccent = VIBE_BY_ID[vibeId].accent;
 
   return (
@@ -66,22 +64,6 @@ export function MixerControls({
         onChange={setSettingId}
       />
       <VibeDial step={4} value={vibeId} onChange={setVibeId} />
-
-      <div className="mix-action" aria-live="polite">
-        <GlassButton
-          type="pill"
-          size={18}
-          tintOpacity={0.18}
-          text={mixLabel}
-          ariaLabel={isMixing ? "Mixing your card" : "Mix my card"}
-          disabled={isMixing}
-          onClick={onMix}
-          className="mix-glass-host"
-        />
-        <p className="mix-action__hint">
-          Hit it again any time to shake up a fresh variant.
-        </p>
-      </div>
     </div>
   );
 }

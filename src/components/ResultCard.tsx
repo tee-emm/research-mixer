@@ -14,6 +14,7 @@ interface ResultCardProps {
   isMixing: boolean;
   isSaved: boolean;
   onSave: () => void;
+  onRemix: () => void;
 }
 
 type Toast = { msg: string } | null;
@@ -54,7 +55,7 @@ function EmptyDeck({ isMixing }: { isMixing: boolean }) {
   );
 }
 
-export function ResultCard({ card, isMixing, isSaved, onSave }: ResultCardProps) {
+export function ResultCard({ card, isMixing, isSaved, onSave, onRemix }: ResultCardProps) {
   const [toast, setToast] = useState<Toast>(null);
   const toastTimer = useRef<number | undefined>(undefined);
 
@@ -162,6 +163,15 @@ export function ResultCard({ card, isMixing, isSaved, onSave }: ResultCardProps)
           text="📋 Copy card"
           ariaLabel="Copy card to clipboard"
           onClick={onCopy}
+        />
+        <GlassButton
+          type="pill"
+          size={14}
+          tintOpacity={0.08}
+          text={isMixing ? "🍸 Remixing…" : "🍸 Remix"}
+          ariaLabel="Remix — draw a fresh card from the same ingredients"
+          disabled={isMixing}
+          onClick={onRemix}
         />
         <GlassButton
           type="pill"

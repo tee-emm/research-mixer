@@ -278,6 +278,9 @@ p {
 .layout__sticky {
   position: sticky;
   top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
 
 @media (max-width: 900px) {
@@ -611,6 +614,141 @@ p {
 }
 .glass-btn-fallback--disabled {
   opacity: 0.48;
+}
+
+/* ============================================================
+   Shaker — "Your Mix" central area
+   ============================================================ */
+.shaker {
+  position: relative;
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: clamp(16px, 2.4vw, 22px);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+/* Lime cap across the top — the shaker lid */
+.shaker::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 6px;
+  background: var(--accent);
+}
+/* Gentle shake of the whole vessel while mixing */
+.shaker.is-shaking {
+  animation: shaker-rock 0.55s var(--ease) infinite;
+}
+
+.shaker__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 6px 0 16px;
+}
+.shaker__icon {
+  font-size: 30px;
+  line-height: 1;
+  filter: drop-shadow(0 3px 6px rgba(13, 12, 11, 0.18));
+}
+.shaker__title {
+  font-size: clamp(20px, 3vw, 24px);
+  line-height: 1;
+}
+.shaker__sub {
+  color: var(--ink-soft);
+  font-size: 13px;
+  margin-top: 3px;
+}
+
+/* The ingredient chips dropped into the shaker */
+.shaker__chips {
+  list-style: none;
+  margin: 0 0 18px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.mix-chip {
+  --chip-accent: var(--accent);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  background: var(--surface-sunken);
+  border: 1.5px solid var(--line);
+  border-left: 4px solid var(--chip-accent);
+  border-radius: var(--radius);
+  animation: chip-drop 0.42s var(--ease) both;
+}
+.mix-chip__role {
+  font-size: 10px;
+  font-weight: 800;
+  font-family: var(--font-display);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+.mix-chip__body {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.mix-chip__emoji {
+  font-size: 18px;
+  flex: none;
+}
+.mix-chip__label {
+  font-weight: 700;
+  font-size: 13.5px;
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* The shake CTA — solid lime, Learners style, prominent */
+.btn--shake {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 17px;
+  padding: 15px 24px;
+  box-shadow: 0 6px 0 0 var(--accent-dark);
+}
+.btn--shake:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 0 0 var(--accent-dark),
+    0 10px 22px -8px color-mix(in srgb, var(--accent-dark) 60%, transparent);
+}
+.btn--shake:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 3px 0 0 var(--accent-dark);
+}
+.btn--shake__icon {
+  font-size: 20px;
+  display: inline-block;
+}
+.btn--shake.is-shaking .btn--shake__icon {
+  animation: shake 0.5s var(--ease) infinite;
+}
+.shaker__hint {
+  margin-top: 10px;
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--ink-faint);
+}
+
+@media (max-width: 380px) {
+  .shaker__chips {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* ---------- Result panel ---------- */
@@ -1269,9 +1407,7 @@ p {
   .layout__sticky {
     position: static;
   }
-  .layout__result {
-    order: -1; /* Result card above controls on mobile */
-  }
+  /* Natural flow on mobile: ingredients → Your Mix → result card */
   .masthead__tablet {
     max-width: 100%;
     border-radius: 20px !important;
@@ -1390,6 +1526,18 @@ p {
   0%, 100% { transform: rotate(0); }
   25% { transform: rotate(-18deg) translateY(-2px); }
   75% { transform: rotate(18deg) translateY(-2px); }
+}
+@keyframes shaker-rock {
+  0%, 100% { transform: translateX(0) rotate(0); }
+  20% { transform: translateX(-3px) rotate(-0.6deg); }
+  40% { transform: translateX(3px) rotate(0.6deg); }
+  60% { transform: translateX(-2px) rotate(-0.4deg); }
+  80% { transform: translateX(2px) rotate(0.4deg); }
+}
+@keyframes chip-drop {
+  0%   { opacity: 0; transform: translateY(-14px) scale(0.92) rotate(-2deg); }
+  55%  { opacity: 1; transform: translateY(3px) scale(1.02); }
+  100% { opacity: 1; transform: translateY(0) scale(1) rotate(0); }
 }
 @keyframes deal {
   0%, 100% { transform: rotate(-4deg) translateY(0); }
