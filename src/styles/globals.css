@@ -315,23 +315,23 @@ p {
 .mixer-controls {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 14px;
 }
 
 .option-group,
 .vibe-dial {
   background: var(--surface);
-  border: 1.5px solid var(--line);
+  border: 1px solid var(--line);
   border-radius: var(--radius-lg);
-  padding: clamp(16px, 2.4vw, 22px);
-  box-shadow: var(--shadow-sm);
+  padding: clamp(18px, 2.6vw, 24px);
+  box-shadow: none;
 }
 
 .option-group__head {
   display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  margin-bottom: 16px;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
 }
 
 .step-pill {
@@ -350,19 +350,19 @@ p {
 }
 
 .option-group__title {
-  font-size: 19px;
+  font-size: 17px;
 }
 .option-group__hint {
-  color: var(--ink-soft);
-  font-size: 13.5px;
-  margin-top: 2px;
+  color: var(--ink-faint);
+  font-size: 13px;
+  margin-top: 1px;
 }
 
 /* ---------- Chips ---------- */
 .chip-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-  gap: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 8px;
 }
 
 /**
@@ -407,10 +407,10 @@ p {
 .chip__btn {
   display: flex;
   align-items: center;
-  gap: 11px;
+  gap: 9px;
   text-align: left;
   width: 100%;
-  padding: 12px 13px;
+  padding: 10px 12px;
   background: transparent;
   border: none;
   border-radius: inherit;
@@ -420,23 +420,16 @@ p {
 }
 
 .chip__emoji {
-  font-size: 22px;
+  font-size: 18px;
   line-height: 1;
   flex: none;
 }
 
-.chip__text {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
 .chip__label {
   font-weight: 600;
-  font-size: 14.5px;
-}
-.chip__blurb {
-  font-size: 12px;
-  color: var(--ink-soft);
+  font-size: 13.5px;
+  line-height: 1.2;
+  min-width: 0;
 }
 
 /* ---------- Vibe dial ---------- */
@@ -935,7 +928,7 @@ p {
 
 /* Proof meter — strength of the mix */
 .shaker__proof {
-  margin: 0 0 16px;
+  margin: 0 0 12px;
 }
 .shaker__proof-label {
   display: flex;
@@ -943,20 +936,20 @@ p {
   justify-content: space-between;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 11px;
+  font-size: 10px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ink-faint);
-  margin-bottom: 6px;
+  margin-bottom: 5px;
 }
 .shaker__proof-value {
-  color: var(--ink);
+  color: var(--ink-soft);
 }
 .shaker__proof-track {
-  height: 8px;
+  height: 5px;
   border-radius: 999px;
   background: var(--surface-sunken);
-  border: 1.5px solid var(--line);
+  border: 1px solid var(--line);
   overflow: hidden;
 }
 .shaker__proof-fill {
@@ -971,81 +964,65 @@ p {
   transition: width 0.35s var(--ease);
 }
 
-/* Bartender's note */
+/* Bartender's note — subtle, single centered line */
 .shaker__note {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 6px 8px;
   margin-bottom: 14px;
-  padding: 11px 14px;
-  background: var(--surface-sunken);
-  border: 1.5px dashed var(--line);
-  border-radius: var(--radius);
-  font-size: 13.5px;
+  padding: 0 4px;
+  font-size: 12.5px;
   font-style: italic;
-  color: var(--ink-soft);
+  text-align: center;
+  color: var(--ink-faint);
 }
 .shaker__note-tag {
-  font-family: var(--font-display);
   font-style: normal;
-  font-weight: 800;
-  font-size: 10.5px;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--accent-ink);
-  background: var(--accent);
-  padding: 2px 8px;
-  border-radius: 999px;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+.shaker__note-tag::after {
+  content: " · ";
+  color: var(--ink-faint);
 }
 
 /* The ingredient chips dropped into the shaker */
+/* The recipe — a calm row of small pills (emoji + label) */
 .shaker__chips {
   list-style: none;
-  margin: 0 0 18px;
+  margin: 0 0 14px;
   padding: 0;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
 }
 .mix-chip {
   --chip-accent: var(--accent);
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 10px 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
   background: var(--surface-sunken);
-  border: 1.5px solid var(--line);
-  border-left: 4px solid var(--chip-accent);
-  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  border-radius: 999px;
   animation: chip-drop 0.42s var(--ease) both;
 }
 .mix-chip__role {
-  font-size: 10px;
-  font-weight: 800;
-  font-family: var(--font-display);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--ink-faint);
+  display: none; /* role labels hidden — the pills speak for themselves */
 }
 .mix-chip__body {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   min-width: 0;
 }
 .mix-chip__emoji {
-  font-size: 18px;
+  font-size: 14px;
   flex: none;
 }
 .mix-chip__label {
-  font-weight: 700;
-  font-size: 13.5px;
-  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 12px;
   letter-spacing: -0.01em;
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 /* The shake CTA — solid lime, Learners style, prominent */

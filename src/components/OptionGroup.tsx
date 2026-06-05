@@ -67,16 +67,15 @@ export function OptionGroup<Id extends string>({
                 type="button"
                 role="radio"
                 aria-checked={selected}
+                aria-label={`${opt.label} — ${opt.blurb}`}
+                title={opt.blurb}
                 className="chip__btn"
                 onClick={() => onChange(opt.id)}
               >
                 <span className="chip__emoji" aria-hidden="true">
                   {opt.emoji}
                 </span>
-                <span className="chip__text">
-                  <span className="chip__label">{opt.label}</span>
-                  <span className="chip__blurb">{opt.blurb}</span>
-                </span>
+                <span className="chip__label">{opt.label}</span>
               </button>
             </GlassSurface>
           );

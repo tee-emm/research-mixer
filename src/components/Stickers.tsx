@@ -115,37 +115,20 @@ function StarBurst({ size, fill, style, delay = 0, speed = 6 }: FaceProps) {
 export function MastheadStickers() {
   return (
     <div className="masthead-stickers" aria-hidden="true">
-      {/* Large lime smiley — top left */}
+      {/* Two calm accents only — keep the masthead uncluttered */}
       <SmileyFace
-        size={80}
+        size={56}
         fill="#c8f036"
         delay={0}
-        speed={5.2}
-        style={{ transform: "rotate(-18deg)" }}
+        speed={5.6}
+        style={{ transform: "rotate(-14deg)" }}
       />
-      {/* Pink wink — top right */}
       <WinkFace
-        size={58}
+        size={46}
         fill="#f4a0a0"
-        delay={1.4}
-        speed={4.8}
-        style={{ transform: "rotate(14deg)" }}
-      />
-      {/* Cyan smiley — bottom right accent */}
-      <SmileyFace
-        size={44}
-        fill="#85d9e8"
-        delay={0.7}
-        speed={5.8}
-        style={{ transform: "rotate(6deg)" }}
-      />
-      {/* Star burst — bottom left accent */}
-      <StarBurst
-        size={36}
-        fill="#f5b07a"
-        delay={2.1}
-        speed={6.2}
-        style={{ transform: "rotate(-8deg)" }}
+        delay={1.2}
+        speed={5}
+        style={{ transform: "rotate(12deg)" }}
       />
     </div>
   );
