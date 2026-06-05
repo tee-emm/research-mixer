@@ -1278,10 +1278,19 @@ p {
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  /* min(240px,100%) lets the track collapse on narrow screens instead of
+     forcing a column wider than the container. */
+  grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
   gap: 10px;
 }
+/* Grid items must be allowed to shrink below their content's intrinsic width,
+   otherwise the nowrap title/badge text blows the track out (overflow). */
+.saved__list > li {
+  min-width: 0;
+}
 .saved__item {
+  min-width: 0;
+  max-width: 100%;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   transition: transform 0.16s var(--ease), box-shadow 0.16s var(--ease);
@@ -1300,6 +1309,7 @@ p {
   display: flex;
   align-items: center;
   gap: 12px;
+  min-width: 0; /* let the meta column truncate instead of overflowing */
 }
 .saved__item:hover {
   transform: translateY(-2px);
@@ -1307,6 +1317,7 @@ p {
 }
 .saved__emoji {
   font-size: 22px;
+  flex: none;
 }
 .saved__meta {
   display: flex;
