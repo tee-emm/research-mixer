@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Header } from "./components/Header";
 import { JobAppBanner } from "./components/JobAppBanner";
 import { HireMe } from "./components/HireMe";
@@ -17,6 +17,8 @@ import { ME } from "./data/hireMe";
 export default function App() {
   const mixer = useResearchMixer();
   const eggs = useEasterEggs();
+  // Which selector step is showing (0=Mood … 3=Vibe). Progressive reveal.
+  const [step, setStep] = useState(0);
   const vibeTimerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   // Task 14: apply the per-vibe glass preset globally, debounced 50ms.
@@ -56,7 +58,13 @@ export default function App() {
 
         <JobAppBanner onWhyHireMe={() => eggs.openHireMe(false)} />
 
-        <SignatureMixes current={mixer.selection} onPick={mixer.applyPreset} />
+        <SignatureMixes
+          current={mixer.selection}
+          onPick={(sel) => {
+            mixer.applyPreset(sel);
+            setStep(3); // ordering a special fills every step
+          }}
+        />
 
         <main id="main-mixer" className="layout">
           <div className="layout__controls">
@@ -69,6 +77,8 @@ export default function App() {
               setGoalId={mixer.setGoalId}
               setSettingId={mixer.setSettingId}
               setVibeId={mixer.setVibeId}
+              step={step}
+              setStep={setStep}
             />
           </div>
 
