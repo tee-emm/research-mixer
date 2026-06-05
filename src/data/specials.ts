@@ -1,4 +1,5 @@
 import type { MixSelection } from "../lib/types";
+import type { DrinkId } from "./drinks";
 
 /**
  * House Specials — signature "research cocktails". Each is a named drink mapped
@@ -12,6 +13,8 @@ export interface SignatureMix {
   emoji: string;
   /** One-line "what it's for" — the research situation. */
   tagline: string;
+  /** The real cocktail photo this special is served as. */
+  drinkId: DrinkId;
   selection: MixSelection;
 }
 
@@ -21,6 +24,7 @@ export const SIGNATURE_MIXES: SignatureMix[] = [
     name: "The Stakeholder Spritz",
     emoji: "🥂",
     tagline: "Cut through the noise before a big readout.",
+    drinkId: "aperol-spritz",
     selection: {
       moodId: "stakeholder-chaos",
       goalId: "advice",
@@ -33,6 +37,7 @@ export const SIGNATURE_MIXES: SignatureMix[] = [
     name: "Synthesis Sour",
     emoji: "🍋",
     tagline: "Untangle a messy affinity wall with a peer.",
+    drinkId: "whiskey-sour",
     selection: {
       moodId: "synthesis-soup",
       goalId: "learn",
@@ -45,6 +50,7 @@ export const SIGNATURE_MIXES: SignatureMix[] = [
     name: "Goblin Martini",
     emoji: "🍸",
     tagline: "Swap scrappy recruiting war stories.",
+    drinkId: "martini",
     selection: {
       moodId: "recruiting-goblin",
       goalId: "meet-someone",
@@ -57,6 +63,7 @@ export const SIGNATURE_MIXES: SignatureMix[] = [
     name: "AI Negroni",
     emoji: "🍷",
     tagline: "A stiff, honest take on AI in research.",
+    drinkId: "negroni",
     selection: {
       moodId: "ai-anxiety",
       goalId: "critique",
@@ -69,6 +76,7 @@ export const SIGNATURE_MIXES: SignatureMix[] = [
     name: "Career Fog Flip",
     emoji: "🥃",
     tagline: "Talk a foggy next move through with a mentor.",
+    drinkId: "old-fashioned",
     selection: {
       moodId: "career-fog",
       goalId: "advice",
@@ -81,6 +89,7 @@ export const SIGNATURE_MIXES: SignatureMix[] = [
     name: "Graveyard Old Fashioned",
     emoji: "🪦",
     tagline: "Vent about insights gathering dust.",
+    drinkId: "espresso-martini",
     selection: {
       moodId: "insight-graveyard",
       goalId: "vent",

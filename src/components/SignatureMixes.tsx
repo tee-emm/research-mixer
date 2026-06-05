@@ -1,4 +1,6 @@
 import { SIGNATURE_MIXES } from "../data/specials";
+import { DrinkPhoto } from "./DrinkPhoto";
+import { VIBE_BY_ID } from "../data/vibes";
 import type { MixSelection } from "../lib/types";
 
 interface SignatureMixesProps {
@@ -43,13 +45,22 @@ export function SignatureMixes({ current, onPick }: SignatureMixesProps) {
                 aria-pressed={active}
                 onClick={() => onPick(mix.selection)}
               >
-                <span className="special-card__emoji" aria-hidden="true">
-                  {mix.emoji}
+                <span className="special-card__photo">
+                  <DrinkPhoto
+                    drinkId={mix.drinkId}
+                    variant="thumb"
+                    accent={VIBE_BY_ID[mix.selection.vibeId].accent}
+                  />
+                  <span className="special-card__emoji" aria-hidden="true">
+                    {mix.emoji}
+                  </span>
                 </span>
-                <span className="special-card__name">{mix.name}</span>
-                <span className="special-card__tagline">{mix.tagline}</span>
-                <span className="special-card__cta" aria-hidden="true">
-                  {active ? "Now serving ✓" : "Order this"}
+                <span className="special-card__body">
+                  <span className="special-card__name">{mix.name}</span>
+                  <span className="special-card__tagline">{mix.tagline}</span>
+                  <span className="special-card__cta" aria-hidden="true">
+                    {active ? "Now serving ✓" : "Order this"}
+                  </span>
                 </span>
               </button>
             </li>

@@ -657,52 +657,91 @@ p {
   position: relative;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 4px;
   width: 100%;
   height: 100%;
   text-align: left;
-  padding: 16px 16px 14px;
+  padding: 0;
   background: var(--surface);
   border: 1.5px solid var(--line);
   border-radius: var(--radius-lg);
   cursor: pointer;
   font-family: inherit;
   color: var(--ink);
+  overflow: hidden;
   box-shadow: var(--shadow-sm);
   transition: transform 0.16s var(--ease), box-shadow 0.16s var(--ease),
-    border-color 0.16s var(--ease), background 0.16s var(--ease);
-}
-.special-card::before {
-  /* menu "price line" leader dots vibe */
-  content: "";
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 5px;
-  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
-  background: var(--accent);
-  opacity: 0;
-  transition: opacity 0.16s var(--ease);
+    border-color 0.16s var(--ease);
 }
 .special-card:hover {
-  transform: translateY(-3px) rotate(-0.4deg);
-  box-shadow: var(--shadow);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
   border-color: var(--ink);
-}
-.special-card:hover::before {
-  opacity: 1;
 }
 .special-card--active {
   border-color: var(--accent);
-  background: var(--accent-soft);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 45%, transparent),
+    var(--shadow);
 }
-.special-card--active::before {
-  opacity: 1;
+
+/* Photo header */
+.special-card__photo {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: var(--surface-sunken);
+}
+.special-card__photo .drink-photo {
+  width: 100%;
+  height: 100%;
+}
+.special-card__photo .drink-photo__img {
+  transition: transform 0.4s var(--ease);
+}
+.special-card:hover .special-card__photo .drink-photo__img {
+  transform: scale(1.08) rotate(-2deg);
 }
 .special-card__emoji {
-  font-size: 26px;
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 1;
+  font-size: 18px;
   line-height: 1;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  background: var(--surface);
+  border-radius: 50%;
+  box-shadow: var(--shadow-sm);
+}
+
+/* "Now serving" ribbon when active */
+.special-card--active .special-card__photo::before {
+  content: "Now serving";
+  position: absolute;
+  top: 10px;
+  right: -28px;
+  z-index: 2;
+  transform: rotate(38deg);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 9.5px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 4px 34px;
+  box-shadow: var(--shadow-sm);
+}
+
+.special-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px 14px;
 }
 .special-card__name {
   font-family: var(--font-display);
@@ -759,10 +798,18 @@ p {
 }
 
 .shaker__head {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin: 6px 0 16px;
+  text-align: center;
+  margin: 2px 0 6px;
+}
+.shaker__kicker {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 10.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin-bottom: 2px;
 }
 .shaker__icon {
   font-size: 30px;
@@ -777,6 +824,101 @@ p {
   color: var(--ink-soft);
   font-size: 13px;
   margin-top: 3px;
+}
+
+/* ── Live drink preview stage (photorealistic) ── */
+.drink-stage {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 8px 0 4px;
+}
+.drink-stage.is-shaking {
+  animation: shaker-rock 0.5s var(--ease) infinite;
+}
+
+/* Background-removed cocktail cutout floating on a soft colour blob */
+.drink-photo {
+  --drink-accent: var(--accent);
+  position: relative;
+  margin: 0;
+  display: grid;
+  place-items: center;
+}
+.drink-photo__blob {
+  position: absolute;
+  border-radius: 46% 54% 52% 48% / 54% 48% 52% 46%;
+  background:
+    radial-gradient(circle at 38% 32%,
+      color-mix(in srgb, var(--drink-accent) 78%, white),
+      color-mix(in srgb, var(--drink-accent) 92%, black) 120%);
+  filter: saturate(1.05);
+}
+.drink-photo__img {
+  position: relative;
+  display: block;
+  object-fit: contain;
+  filter: drop-shadow(0 16px 18px rgba(13, 12, 11, 0.28));
+}
+
+/* Hero — big, floating, gently swaying */
+.drink-photo--hero {
+  width: clamp(190px, 52vw, 240px);
+  height: clamp(190px, 52vw, 240px);
+}
+.drink-photo--hero .drink-photo__blob {
+  width: 64%;
+  height: 64%;
+  animation: blob-morph 9s ease-in-out infinite;
+}
+.drink-photo--hero .drink-photo__img {
+  max-width: 78%;
+  max-height: 92%;
+  animation: drink-sway 6s ease-in-out infinite;
+  transform-origin: 50% 100%;
+}
+
+/* Scattered emoji "ingredients" */
+.drink-photo__bit {
+  position: absolute;
+  font-size: clamp(18px, 4.5vw, 24px);
+  filter: drop-shadow(0 3px 4px rgba(13, 12, 11, 0.2));
+  animation: bit-float 5s ease-in-out infinite;
+}
+.drink-photo__bit--1 { top: 10%; left: 8%; animation-delay: 0s; }
+.drink-photo__bit--2 { top: 16%; right: 6%; animation-delay: 0.8s; }
+.drink-photo__bit--3 { bottom: 14%; right: 12%; animation-delay: 1.6s; font-size: 18px; }
+
+/* Thumb — fills the card's photo header */
+.drink-photo--thumb {
+  width: 100%;
+  height: 100%;
+}
+.drink-photo--thumb .drink-photo__blob {
+  width: 88%;
+  height: 78%;
+  border-radius: 44% 56% 50% 50% / 52% 50% 50% 48%;
+}
+.drink-photo--thumb .drink-photo__img {
+  max-width: 72%;
+  max-height: 86%;
+  filter: drop-shadow(0 10px 12px rgba(13, 12, 11, 0.28));
+}
+
+.drink-name {
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(19px, 2.8vw, 23px);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin-top: 12px;
+}
+.drink-recipe {
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  margin: 3px 0 16px;
 }
 
 /* Proof meter — strength of the mix */
@@ -1766,6 +1908,18 @@ p {
   0%   { transform: translateY(100%); opacity: 1; }
   45%  { transform: translateY(8%); opacity: 0.9; }
   100% { transform: translateY(-8%); opacity: 0; }
+}
+@keyframes drink-sway {
+  0%, 100% { transform: rotate(-1.6deg) translateY(0); }
+  50%      { transform: rotate(1.6deg) translateY(-4px); }
+}
+@keyframes blob-morph {
+  0%, 100% { border-radius: 46% 54% 52% 48% / 54% 48% 52% 46%; transform: rotate(0deg) scale(1); }
+  50%      { border-radius: 52% 48% 46% 54% / 48% 54% 46% 52%; transform: rotate(8deg) scale(1.04); }
+}
+@keyframes bit-float {
+  0%, 100% { transform: translateY(0) rotate(-4deg); }
+  50%      { transform: translateY(-7px) rotate(4deg); }
 }
 @keyframes deal {
   0%, 100% { transform: rotate(-4deg) translateY(0); }

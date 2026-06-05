@@ -1,4 +1,7 @@
 import type React from "react";
+import { DrinkPhoto, drinkForSelection } from "./DrinkPhoto";
+import { DRINKS } from "../data/drinks";
+import { SIGNATURE_MIXES } from "../data/specials";
 import { MOOD_BY_ID } from "../data/moods";
 import { GOAL_BY_ID } from "../data/goals";
 import { SETTING_BY_ID } from "../data/settings";
@@ -53,6 +56,20 @@ export function ShakerPanel({
   const setting = SETTING_BY_ID[settingId];
   const vibe = VIBE_BY_ID[vibeId];
 
+  const selection = { moodId, goalId, settingId, vibeId };
+  // If the current selection matches a House Special, name the drink after it;
+  // otherwise serve the real cocktail mapped to the vibe.
+  const match = SIGNATURE_MIXES.find(
+    (m) =>
+      m.selection.moodId === moodId &&
+      m.selection.goalId === goalId &&
+      m.selection.settingId === settingId &&
+      m.selection.vibeId === vibeId,
+  );
+  const drinkId = drinkForSelection(selection);
+  const drink = DRINKS[drinkId];
+  const drinkName = match ? match.name : drink.name;
+
   // Each chip keyed by its value so React remounts it on change → drop animation.
   const ingredients = [
     { role: "Mood", emoji: mood.emoji, label: mood.label, key: `mood-${moodId}` },
@@ -68,12 +85,23 @@ export function ShakerPanel({
       style={{ ["--vibe-accent" as string]: vibe.accent }}
     >
       <div className="shaker__head">
-        <span className="shaker__icon" aria-hidden="true">🍸</span>
-        <div>
-          <h2 className="shaker__title">Your Mix</h2>
-          <p className="shaker__sub">Four ingredients in the shaker</p>
-        </div>
+        <span className="shaker__kicker">Now serving</span>
+        <h2 className="shaker__title">Your Mix</h2>
       </div>
+
+      {/* Live drink preview — a real cocktail cutout, chosen from the selection */}
+      <div className={`drink-stage${isMixing ? " is-shaking" : ""}`}>
+        <DrinkPhoto
+          drinkId={drinkId}
+          variant="hero"
+          accent={vibe.accent}
+          scatter={[mood.emoji, goal.emoji, "✨"]}
+        />
+      </div>
+      <p className="drink-name">{drinkName}</p>
+      <p className="drink-recipe">
+        {match ? "House special" : "Served as " + drink.name} · {drink.note}
+      </p>
 
       {/* Proof meter — strength of the mix, driven by the vibe */}
       <div className="shaker__proof">
