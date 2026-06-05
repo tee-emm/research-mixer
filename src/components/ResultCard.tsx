@@ -115,6 +115,8 @@ export function ResultCard({ card, isMixing, isSaved, onSave, onRemix }: ResultC
         webgl={false}
       >
         <article aria-live="polite">
+          {/* Liquid "pour" wash that rises and clears when a card is drawn */}
+          <span className="pour-overlay" aria-hidden="true" />
           <header className="conversation-card__head">
             <div className="conversation-card__tags">
               <span className="tag">

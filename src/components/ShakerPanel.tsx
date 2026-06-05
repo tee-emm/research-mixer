@@ -5,6 +5,25 @@ import { SETTING_BY_ID } from "../data/settings";
 import { VIBE_BY_ID } from "../data/vibes";
 import type { GoalId, MoodId, SettingId, VibeId } from "../lib/types";
 
+/** "Proof" (strength) of the mix, by vibe — pure flavour, reinforces the bar metaphor. */
+const PROOF: Record<VibeId, { value: number; note: string }> = {
+  warm: { value: 80, note: "Smooth" },
+  direct: { value: 95, note: "Clean" },
+  playful: { value: 100, note: "Sparkling" },
+  strategic: { value: 90, note: "Aged" },
+  spicy: { value: 120, note: "Overproof" },
+};
+
+/** The bartender's recommendation, by goal — witty, on-theme microcopy. */
+const BARTENDER_NOTE: Record<GoalId, string> = {
+  advice: "Served neat — one real problem, no garnish.",
+  "meet-someone": "Best shared. Order two and find a stranger.",
+  critique: "A strong pour. Ask them not to hold back.",
+  vent: "On the rocks. Let it melt, then move on.",
+  learn: "A tasting flight — sip how others do it.",
+  buddy: "Buy one, gift one. Better with a regular.",
+};
+
 interface ShakerPanelProps {
   moodId: MoodId;
   goalId: GoalId;
@@ -56,6 +75,29 @@ export function ShakerPanel({
         </div>
       </div>
 
+      {/* Proof meter — strength of the mix, driven by the vibe */}
+      <div className="shaker__proof">
+        <div className="shaker__proof-label">
+          <span>Proof</span>
+          <span className="shaker__proof-value">
+            {PROOF[vibeId].value}° · {PROOF[vibeId].note}
+          </span>
+        </div>
+        <div
+          className="shaker__proof-track"
+          role="meter"
+          aria-valuemin={70}
+          aria-valuemax={120}
+          aria-valuenow={PROOF[vibeId].value}
+          aria-label={`Mix proof: ${PROOF[vibeId].value} degrees, ${PROOF[vibeId].note}`}
+        >
+          <span
+            className="shaker__proof-fill"
+            style={{ width: `${((PROOF[vibeId].value - 70) / 50) * 100}%` }}
+          />
+        </div>
+      </div>
+
       <ul className="shaker__chips">
         {ingredients.map((ing) => (
           <li
@@ -75,6 +117,12 @@ export function ShakerPanel({
           </li>
         ))}
       </ul>
+
+      {/* Bartender's note — changes with the chosen goal */}
+      <p className="shaker__note">
+        <span className="shaker__note-tag" aria-hidden="true">🧑‍🍳 Bartender</span>
+        {BARTENDER_NOTE[goalId]}
+      </p>
 
       <button
         type="button"

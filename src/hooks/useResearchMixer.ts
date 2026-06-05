@@ -2,6 +2,7 @@ import { useCallback, useMemo, useState } from "react";
 import type {
   ConversationCard,
   GoalId,
+  MixSelection,
   MoodId,
   SettingId,
   VibeId,
@@ -56,6 +57,14 @@ export function useResearchMixer() {
     }, 620);
   }, [selection, seed]);
 
+  /** Apply a full selection at once (used by House Specials presets). */
+  const applyPreset = useCallback((sel: MixSelection) => {
+    setMoodId(sel.moodId);
+    setGoalId(sel.goalId);
+    setSettingId(sel.settingId);
+    setVibeId(sel.vibeId);
+  }, []);
+
   const saveCurrent = useCallback(() => {
     if (!card) return;
     setSaved(localCardStore.save(card));
@@ -81,6 +90,7 @@ export function useResearchMixer() {
     setSettingId,
     setVibeId,
     selection,
+    applyPreset,
     // result
     card,
     isMixing,

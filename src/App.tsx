@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { Header } from "./components/Header";
 import { MixerControls } from "./components/MixerControls";
+import { SignatureMixes } from "./components/SignatureMixes";
 import { ShakerPanel } from "./components/ShakerPanel";
 import { ResultCard } from "./components/ResultCard";
 import { SavedCards } from "./components/SavedCards";
@@ -47,6 +48,8 @@ export default function App() {
 
       <div className="app__shell">
         <Header />
+
+        <SignatureMixes current={mixer.selection} onPick={mixer.applyPreset} />
 
         <main id="main-mixer" className="layout">
           <div className="layout__controls">
