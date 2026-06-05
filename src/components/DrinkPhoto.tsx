@@ -1,10 +1,26 @@
-import { DRINKS, VIBE_DRINK, type DrinkId } from "../data/drinks";
+import { DRINKS, DRINK_POOL, type DrinkId } from "../data/drinks";
 import { SIGNATURE_MIXES } from "../data/specials";
 import { VIBE_BY_ID } from "../data/vibes";
 import { mix, lighten, darken } from "../lib/color";
 import type { MixSelection, MoodId } from "../lib/types";
 
-/** Resolve which real cocktail a selection is "served" as. */
+/** Deterministic hash of all four ingredients → a stable number. */
+function hashSelection(sel: MixSelection): number {
+  const key = `${sel.moodId}|${sel.goalId}|${sel.settingId}|${sel.vibeId}`;
+  let h = 2166136261;
+  for (let i = 0; i < key.length; i++) {
+    h ^= key.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+
+/**
+ * Resolve which real cocktail a selection is "served" as.
+ * House Specials keep their signature drink; every other combination maps —
+ * deterministically — to a drink from the pool, so changing any ingredient
+ * pours a different drink and each combination has its own.
+ */
 export function drinkForSelection(sel: MixSelection): DrinkId {
   const special = SIGNATURE_MIXES.find(
     (m) =>
@@ -13,7 +29,8 @@ export function drinkForSelection(sel: MixSelection): DrinkId {
       m.selection.settingId === sel.settingId &&
       m.selection.vibeId === sel.vibeId,
   );
-  return special ? special.drinkId : VIBE_DRINK[sel.vibeId];
+  if (special) return special.drinkId;
+  return DRINK_POOL[hashSelection(sel) % DRINK_POOL.length];
 }
 
 /** Each mood carries a tint; blended with the vibe it gives every
