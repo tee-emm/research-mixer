@@ -89,7 +89,7 @@ export const SIGNATURE_MIXES: SignatureMix[] = [
     name: "Graveyard Old Fashioned",
     emoji: "🪦",
     tagline: "Vent about insights gathering dust.",
-    drinkId: "espresso-martini",
+    drinkId: "black-russian",
     selection: {
       moodId: "insight-graveyard",
       goalId: "vent",

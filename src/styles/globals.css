@@ -850,8 +850,8 @@ p {
   border-radius: 46% 54% 52% 48% / 54% 48% 52% 46%;
   background:
     radial-gradient(circle at 38% 32%,
-      color-mix(in srgb, var(--drink-accent) 78%, white),
-      color-mix(in srgb, var(--drink-accent) 92%, black) 120%);
+      var(--blob-lite, #f7c9a6),
+      var(--blob-deep, #d98a52) 120%);
   filter: saturate(1.05);
 }
 .drink-photo__img {

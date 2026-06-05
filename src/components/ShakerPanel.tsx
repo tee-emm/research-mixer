@@ -1,5 +1,5 @@
 import type React from "react";
-import { DrinkPhoto, drinkForSelection } from "./DrinkPhoto";
+import { DrinkPhoto, drinkForSelection, blobColorForSelection } from "./DrinkPhoto";
 import { DRINKS } from "../data/drinks";
 import { SIGNATURE_MIXES } from "../data/specials";
 import { MOOD_BY_ID } from "../data/moods";
@@ -94,7 +94,7 @@ export function ShakerPanel({
         <DrinkPhoto
           drinkId={drinkId}
           variant="hero"
-          accent={vibe.accent}
+          accent={blobColorForSelection(selection)}
           scatter={[mood.emoji, goal.emoji, "✨"]}
         />
       </div>

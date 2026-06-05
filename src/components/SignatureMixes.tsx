@@ -1,6 +1,5 @@
 import { SIGNATURE_MIXES } from "../data/specials";
-import { DrinkPhoto } from "./DrinkPhoto";
-import { VIBE_BY_ID } from "../data/vibes";
+import { DrinkPhoto, blobColorForSelection } from "./DrinkPhoto";
 import type { MixSelection } from "../lib/types";
 
 interface SignatureMixesProps {
@@ -49,7 +48,7 @@ export function SignatureMixes({ current, onPick }: SignatureMixesProps) {
                   <DrinkPhoto
                     drinkId={mix.drinkId}
                     variant="thumb"
-                    accent={VIBE_BY_ID[mix.selection.vibeId].accent}
+                    accent={blobColorForSelection(mix.selection)}
                   />
                   <span className="special-card__emoji" aria-hidden="true">
                     {mix.emoji}

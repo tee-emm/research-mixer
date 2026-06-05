@@ -1,6 +1,8 @@
 import { DRINKS, VIBE_DRINK, type DrinkId } from "../data/drinks";
 import { SIGNATURE_MIXES } from "../data/specials";
-import type { MixSelection } from "../lib/types";
+import { VIBE_BY_ID } from "../data/vibes";
+import { mix, lighten, darken } from "../lib/color";
+import type { MixSelection, MoodId } from "../lib/types";
 
 /** Resolve which real cocktail a selection is "served" as. */
 export function drinkForSelection(sel: MixSelection): DrinkId {
@@ -14,11 +16,28 @@ export function drinkForSelection(sel: MixSelection): DrinkId {
   return special ? special.drinkId : VIBE_DRINK[sel.vibeId];
 }
 
+/** Each mood carries a tint; blended with the vibe it gives every
+ *  combination its own distinct backdrop colour. */
+const MOOD_TINT: Record<MoodId, string> = {
+  "stakeholder-chaos": "#8aa0d6", // storm blue
+  "synthesis-soup": "#f0a35a", // broth orange
+  "recruiting-goblin": "#e87d5e", // goblin coral
+  "ai-anxiety": "#6cc6c0", // circuit teal
+  "insight-graveyard": "#9a8fb0", // dusk violet
+  "career-fog": "#aeb8c4", // fog grey-blue
+};
+
+/** A unique backdrop colour for a given mix: vibe accent led, mood tinted. */
+export function blobColorForSelection(sel: MixSelection): string {
+  const vibe = VIBE_BY_ID[sel.vibeId].accent;
+  return mix(vibe, MOOD_TINT[sel.moodId], 0.4);
+}
+
 interface DrinkPhotoProps {
   drinkId: DrinkId;
   /** Hero = big floating preview; thumb = carousel card image. */
   variant?: "hero" | "thumb";
-  /** Soft backdrop colour (usually the vibe accent). */
+  /** Backdrop colour for the blob (per-combination). */
   accent?: string;
   /** Small emoji "ingredients" scattered around the drink (hero only). */
   scatter?: string[];
@@ -27,7 +46,8 @@ interface DrinkPhotoProps {
 
 /**
  * A background-removed cocktail cutout floating on a soft colour blob — clean,
- * playful, and modern, like a smoothie-ordering app.
+ * playful, and modern, like a smoothie-ordering app. The blob colour is unique
+ * per mix; gradient stops are computed in JS (no CSS color-mix).
  */
 export function DrinkPhoto({
   drinkId,
@@ -37,11 +57,13 @@ export function DrinkPhoto({
   className = "",
 }: DrinkPhotoProps) {
   const drink = DRINKS[drinkId];
+  const style = {
+    ["--blob-lite" as string]: lighten(accent, 0.22),
+    ["--blob-deep" as string]: darken(accent, 0.18),
+  } as React.CSSProperties;
+
   return (
-    <figure
-      className={`drink-photo drink-photo--${variant} ${className}`}
-      style={{ ["--drink-accent" as string]: accent }}
-    >
+    <figure className={`drink-photo drink-photo--${variant} ${className}`} style={style}>
       <span className="drink-photo__blob" aria-hidden="true" />
       {variant === "hero" &&
         scatter.map((bit, i) => (

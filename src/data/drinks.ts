@@ -20,7 +20,7 @@ export const DRINKS = {
   margarita: { name: "Margarita", img: "/assets/drinks/margarita.png", note: "Bright and direct" },
   "old-fashioned": { name: "Old Fashioned", img: "/assets/drinks/old-fashioned.png", note: "Warm and reflective" },
   mojito: { name: "Mojito", img: "/assets/drinks/mojito.png", note: "Fresh and easy" },
-  "espresso-martini": { name: "Espresso Martini", img: "/assets/drinks/espresso-martini.png", note: "Focused, awake" },
+  "black-russian": { name: "Black Russian", img: "/assets/drinks/black-russian.png", note: "Dark and brooding" },
   "aperol-spritz": { name: "Aperol Spritz", img: "/assets/drinks/aperol-spritz.png", note: "Light and social" },
 } as const;
 
