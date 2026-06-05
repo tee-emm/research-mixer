@@ -1,13 +1,69 @@
 # 🍸 Research Mixer
 
-A playful-but-polished community tool for UX researchers. Combine four
-ingredients — a **Mood**, a **Goal**, a **Setting** and a **Vibe** — and draw a
-conversation card plus a shareable **“Ask me about…”** event badge. It turns
-awkward networking, Slack threads, mentorship chats and event breakouts into
-more useful conversations.
+**A vibe-coded job application for [Learners](https://joinlearners.com/) — by [Thomass Muir](https://www.thomassmuir.com/).**
+
+Research Mixer is a playful-but-polished tool for the UX research community. You
+walk up to the bar, combine four "ingredients," and it pours you a **conversation
+card** plus a shareable **"Ask me about…" badge** — turning awkward networking,
+Slack threads, mentorship chats and event breakouts into conversations worth
+having.
 
 It leans on three metaphors at once: a **cocktail mixer** (combine ingredients),
 a **card deck** (draw a card), and an **event badge** (a shareable lanyard).
+
+> Why a cocktail bar? It's not random — I interned at **LCBO|next**, Ontario's
+> liquor board, running 15+ user interviews. I know my way around a drinks menu
+> *and* a research plan. (There are easter eggs in the app that explain the
+> rest — go find them. 🥚)
+
+---
+
+## What it does
+
+Pick your mix:
+
+1. **Research Mood** — Stakeholder Chaos · Synthesis Soup · Recruiting Goblin
+   Mode · AI Anxiety · Insight Graveyard · Career Fog
+2. **Community Goal** — advice · meet someone · critique · vent · learn · find a buddy
+3. **Conversation Setting** — event breakout · coffee chat · Slack/Discord ·
+   mentorship · team retro · portfolio review
+4. **Vibe Dial** — Warm → Direct → Playful → Strategic → Spicy
+
+Then **shake it up** to draw a card with a conversation starter, a follow-up,
+a "find someone who…" prompt, a "best used for…" note, and a shareable badge.
+Copy it, remix it, or save it for later.
+
+**Order from the menu instead:** six **House Specials** — named cocktails mapped
+to real research scenarios (*The Stakeholder Spritz*, *AI Negroni*, *Synthesis
+Sour*…) — fill the whole mix in one tap.
+
+## The clever bits
+
+- **Every combination gets its own drink.** 1,080 mood × goal × setting × vibe
+  combinations deterministically map to a pool of 18 real, photographed
+  cocktails — change any ingredient and a different drink is poured.
+- **Colour follows the mix.** Each drink floats on a backdrop colour blended
+  from its mood + vibe, so every combination has its own look.
+- **A live "proof" meter and a bartender's note** that change with your
+  selection.
+- **A liquid "pour" reveal** when a card is drawn, and a shaker that physically
+  shakes.
+- **Liquid-glass UI** (Apple-inspired WebGL refraction) over a warm,
+  Learners-flavoured design system — bold Outfit type, lime accent, sticker
+  details, and a procedural cocktail engine.
+
+## Built for a research community
+
+- **Storytelling first** — the whole point is turning a blank "so… what do you
+  do?" moment into a story worth telling.
+- **Accessible by default** — real radio groups, a native range dial, a skip
+  link, visible focus rings, reduced-motion fallbacks, and keyboard-operable
+  everything.
+- **Responsive** — from a two-column bar on desktop to a clean single column on
+  a phone.
+- **Template-based now, AI-ready later** — card generation hides behind a
+  `CardGenerator` interface; swapping the local generator for an AI endpoint is
+  a one-line change.
 
 ## Run it
 
@@ -17,86 +73,47 @@ npm run dev      # http://localhost:5173
 npm run build    # type-check + production build to dist/
 ```
 
-## Core flow
+No keys, no backend — it runs entirely offline.
 
-1. **Research Mood** — the emotional base (Stakeholder Chaos, Synthesis Soup, …)
-2. **Community Goal** — what you want (advice, meet someone, critique, …)
-3. **Conversation Setting** — where it happens (breakout, coffee chat, Slack, …)
-4. **Vibe Dial** — the tone (Warm → Direct → Playful → Strategic → Spicy)
-5. **Mix** → a card title, conversation starter, follow-up, “find someone who…”,
-   “best used for…” and a shareable badge. Copy, share, or save it.
+## Tech
+
+- **React 18 + TypeScript + Vite**
+- **Liquid Glass** (`dashersw/liquid-glass-js`, vendored) for the WebGL glass
+- Procedural cocktail engine + a 1,080-combination deterministic drink mapping
+- Real cocktail photography from [TheCocktailDB](https://www.thecocktaildb.com/),
+  background-removed locally with `rembg` (U²-Net)
+- Zero runtime dependencies beyond React
 
 ## Project structure
 
 ```
-public/vendor/
-  liquid-glass/   container.js, button.js, glass.css, LICENSE
-  html2canvas/    html2canvas.min.js, LICENSE
-public/assets/
-  research-mixer-glass-backdrop.png  Visual content layer for refraction
 src/
-  data/            Reusable ingredient data objects + copy templates
-    moods.ts goals.ts settings.ts vibes.ts templates.ts
-  lib/
-    types.ts       Domain types + the CardGenerator contract
-    generator.ts   LocalCardGenerator (template-based) — the swap point for AI
-    storage.ts     CardStore seam for saved cards (localStorage today)
-    share.ts       Clipboard + Web Share helpers
-    random.ts      Seeded PRNG for reproducible "re-mix" variants
-    glassPresets.ts  Vibe-aware WebGL glass tuning
-  hooks/
-    useResearchMixer.ts   Central app state
-    useGlassReady.ts      Script/WebGL/reduced-motion readiness gate
-    useGlassResample.ts   Throttled glass resize/render refreshes
-  components/
-    Header, MixerControls, OptionGroup, VibeDial,
-    ResultCard, Badge, SavedCards, BuildNotes
-    glass/GlassSurface.tsx, glass/GlassButton.tsx
-  styles/globals.css       Design system + animations
-  types/liquid-glass.d.ts  Ambient types for the vendored scripts
+  components/        Header, JobAppBanner, SignatureMixes, ShakerPanel,
+                     DrinkPhoto, ResultCard, Badge, SavedCards, HireMe, …
+    glass/           GlassSurface + GlassButton React wrappers
+  data/              Reusable ingredient + drink + specials data objects
+  lib/               types, generator (CardGenerator), storage, color, share
+  hooks/             useResearchMixer, useEasterEggs, useGlass*
+  styles/globals.css Design system + animations
+public/assets/drinks Background-removed cocktail cutouts
 ```
 
-## Designed-in seams
+## 🥚 Easter eggs
 
-- **Local & template-based v1.** Cards are generated entirely offline from the
-  data objects in `src/data` — fast, predictable, no network.
-- **API-ready.** Generation hides behind the `CardGenerator` interface in
-  `lib/types.ts`. To add AI, implement an `ApiCardGenerator` and swap the single
-  `cardGenerator` export in `lib/generator.ts`; the UI is untouched (the
-  interface already allows a `Promise` return).
-- **Save-ready.** Saved cards persist on-device through the `CardStore`
-  interface in `lib/storage.ts`, ready to grow into synced, account-backed
-  collections.
-- **Accessible.** Real radio groups, a native range dial, visible focus rings,
-  and `prefers-reduced-motion` support.
+There are a few ways to find out *why you should hire me*. Try the Konami code,
+or triple-click the logo, or just open the dev console. The rest is up to you.
 
-## Glass layer
+## About
 
-The liquid glass treatment pairs the app's warm analog mixer metaphor with a
-cool refractive surface language. The goal is tactile and polished without
-turning the UX research workflow into a toy.
+**Thomass Muir** — Toronto-based designer & storyteller, University of Waterloo
+(Global Business & Digital Arts), with UX research experience at LCBO|next and
+the City of Toronto. Available for new opportunities.
 
-The WebGL effect is provided by `dashersw/liquid-glass-js`, vendored in
-`public/vendor/` alongside `html2canvas`. React talks to those scripts through
-`GlassSurface` and `GlassButton`, typed by `src/types/liquid-glass.d.ts`; vibe
-changes are tuned in one place, `src/lib/glassPresets.ts`.
+- 🌐 Portfolio — <https://www.thomassmuir.com/>
+- 🍸 The community this is for — <https://joinlearners.com/>
 
-The backdrop in `public/assets/research-mixer-glass-backdrop.png` is part of
-the glass system, not decoration. Liquid Glass needs visual content beneath it:
-the generated image supplies color, caustics, ribbons, translucent cards, and
-quiet ivory space for the lenses to bend while keeping the app controls readable.
+---
 
-The UI intentionally separates content material from controls. Large readable
-surfaces use CSS translucent material with backdrop blur; WebGL Liquid Glass is
-reserved for selected chips and command buttons where refraction can stay crisp
-instead of becoming cloudy rectangular panels. The vendored shader alpha is
-tuned so the center stays clear while rim/edge definition carries the material.
-
-The glass layer is removable by design. Replace `GlassSurface` with a regular
-CSS surface element, swap `GlassButton` for native buttons, and delete
-`public/vendor/`. The data layer, generator, saved-card store, and share logic
-do not depend on the glass implementation.
-
-WebGL is required for the full refractive experience. Browsers without WebGL,
-users with reduced motion enabled, or surfaces above the instance cap get an
-automatic CSS frosted fallback.
+<sub>Cocktail imagery © their respective photographers via TheCocktailDB, used
+for this non-commercial portfolio piece. Not affiliated with Learners — just
+very interested.</sub>
