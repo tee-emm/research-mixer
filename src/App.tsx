@@ -1,5 +1,7 @@
 import { useEffect, useRef } from "react";
 import { Header } from "./components/Header";
+import { JobAppBanner } from "./components/JobAppBanner";
+import { HireMe } from "./components/HireMe";
 import { MixerControls } from "./components/MixerControls";
 import { SignatureMixes } from "./components/SignatureMixes";
 import { ShakerPanel } from "./components/ShakerPanel";
@@ -8,10 +10,13 @@ import { SavedCards } from "./components/SavedCards";
 import { BuildNotes } from "./components/BuildNotes";
 import { useResearchMixer } from "./hooks/useResearchMixer";
 import { useGlassResample } from "./hooks/useGlassResample";
+import { useEasterEggs } from "./hooks/useEasterEggs";
 import { applyGlassPresetGlobal } from "./lib/glassPresets";
+import { ME } from "./data/hireMe";
 
 export default function App() {
   const mixer = useResearchMixer();
+  const eggs = useEasterEggs();
   const vibeTimerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   // Task 14: apply the per-vibe glass preset globally, debounced 50ms.
@@ -47,7 +52,9 @@ export default function App() {
       </a>
 
       <div className="app__shell">
-        <Header />
+        <Header onLogoClick={eggs.onLogoClick} />
+
+        <JobAppBanner onWhyHireMe={() => eggs.openHireMe(false)} />
 
         <SignatureMixes current={mixer.selection} onPick={mixer.applyPreset} />
 
@@ -91,12 +98,28 @@ export default function App() {
         <BuildNotes />
 
         <footer className="app__footer">
-          <p>
-            Made for the UX research community · Template-based + Liquid Glass,
-            ready for an AI mixer when you are.
+          <p className="app__footer-lead">
+            🍸 <strong>Research Mixer</strong> — a vibe-coded job application for{" "}
+            <a href={ME.learners} target="_blank" rel="noopener noreferrer">
+              Learners
+            </a>{" "}
+            by{" "}
+            <a href={ME.site} target="_blank" rel="noopener noreferrer">
+              {ME.name}
+            </a>
+            .
+          </p>
+          <p className="app__footer-sub">
+            {ME.location} · Available now ·{" "}
+            <button type="button" className="linkish" onClick={() => eggs.openHireMe(false)}>
+              why hire me?
+            </button>{" "}
+            · there are easter eggs — go find them.
           </p>
         </footer>
       </div>
+
+      <HireMe open={eggs.hireMeOpen} konami={eggs.konamiHit} onClose={eggs.closeHireMe} />
     </div>
   );
 }

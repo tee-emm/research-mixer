@@ -16,7 +16,7 @@ export const DRINKS = {
   negroni: { name: "Negroni", img: "/assets/drinks/negroni.png", note: "Bitter, bold, unapologetic" },
   martini: { name: "Dry Martini", img: "/assets/drinks/martini.png", note: "Crisp and clean" },
   "whiskey-sour": { name: "Whiskey Sour", img: "/assets/drinks/whiskey-sour.png", note: "Balanced, considered" },
-  margarita: { name: "Margarita", img: "/assets/drinks/margarita.png", note: "Bright and direct" },
+  "moscow-mule": { name: "Moscow Mule", img: "/assets/drinks/moscow-mule.png", note: "Cool, coppery, sharp" },
   "old-fashioned": { name: "Old Fashioned", img: "/assets/drinks/old-fashioned.png", note: "Warm and reflective" },
   mojito: { name: "Mojito", img: "/assets/drinks/mojito.png", note: "Fresh and easy" },
   "black-russian": { name: "Black Russian", img: "/assets/drinks/black-russian.png", note: "Dark and brooding" },

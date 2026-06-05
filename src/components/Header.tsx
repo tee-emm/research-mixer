@@ -1,8 +1,13 @@
 import { GlassSurface } from "./glass/GlassSurface";
 import { MastheadStickers } from "./Stickers";
 
+interface HeaderProps {
+  /** Triple-clicking the logo is an easter-egg trigger. */
+  onLogoClick?: () => void;
+}
+
 /** App masthead — Learners aesthetic: bold Outfit wordmark, lime highlight, glass tablet, stickers. */
-export function Header() {
+export function Header({ onLogoClick }: HeaderProps) {
   return (
     <header className="masthead">
       <MastheadStickers />
@@ -13,7 +18,15 @@ export function Header() {
         className="masthead__tablet"
       >
         <div className="masthead__brand">
-          <span className="masthead__mark" aria-hidden="true">🍸</span>
+          <button
+            type="button"
+            className="masthead__mark"
+            aria-label="Research Mixer logo"
+            title="🍸"
+            onClick={onLogoClick}
+          >
+            🍸
+          </button>
           <span className="masthead__wordmark">
             Research <span>Mixer</span>
           </span>
